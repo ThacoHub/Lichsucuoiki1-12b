@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Lịch sử 12 — Cuối kì I (2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            paper: '#F8F7F4',
+            ink: '#1E293B',
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              600: '#3730A3',
+              700: '#312E81',
+              800: '#1E1B4B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F8F7F4; color: #1E293B; font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .opt-btn { transition: all 0.14s ease; }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #6366F1; background-color: #EEF2FF; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOP NAV -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <button id="btnLogoHome" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-sm font-extrabold text-white shadow-sm">
+          12
+        </div>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-bold text-slate-900 sm:text-base">Ôn tập Lịch sử 12</div>
+          <div class="truncate text-[11px] font-medium text-slate-500">Cuối kì I • 2026–2027 • 145 câu</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+        <button id="navHome" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm">Trang chủ</button>
+        <button id="navBank" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm">Tra cứu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="viewHome" class="fade-in space-y-6">
+      <!-- Hero / Summary Banner -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
+              Ngân hàng câu hỏi chuẩn GV
+            </span>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Sẵn sàng cho kì thi Cuối kì I
+            </h1>
+            <p class="max-w-xl text-sm text-slate-600">
+              Bao gồm đầy đủ 5 bài trọng tâm từ Bài 4 (ASEAN) đến Bài 8 (Kháng chiến chống Mĩ). Tiến độ học được lưu ngay trên trình duyệt của bạn.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 md:w-72 md:shrink-0">
+            <div class="rounded-xl bg-emerald-50 p-3 text-center">
+              <div id="statMastered" class="text-xl font-extrabold text-emerald-700">0</div>
+              <div class="text-[11px] font-medium text-emerald-800/80">Đã đúng</div>
+            </div>
+            <div class="rounded-xl bg-rose-50 p-3 text-center">
+              <div id="statWrong" class="text-xl font-extrabold text-rose-700">0</div>
+              <div class="text-[11px] font-medium text-rose-800/80">Cần ôn</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 p-3 text-center">
+              <div id="statSaved" class="text-xl font-extrabold text-amber-700">0</div>
+              <div class="text-[11px] font-medium text-amber-800/80">Đã lưu</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Tiến độ làm chủ ngân hàng câu hỏi</span>
+            <span id="statProgressLabel">0 / 145 câu (0%)</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div id="statProgressBar" class="h-full rounded-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study Mode Selection -->
+      <div class="grid gap-4 md:grid-cols-3">
+        <!-- Card 1: Quick Practice -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div>
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900">Luyện tập theo bài</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">Xem đáp án đúng/sai ngay sau khi chọn. Phù hợp để học chắc kiến thức từng chương.</p>
+          </div>
+          <button id="btnStartPractice" class="mt-4 w-full rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
+            Bắt đầu luyện tập
+          </button>
+        </div>
+
+        <!-- Card 2: Mock Exam -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div>
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900">Thi thử bấm giờ</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">Chấm điểm thang 10 sau khi nộp bài. Tự động chọn ngẫu nhiên từ các bài đã tích.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5" id="examSizeGroup">
+              <button data-size="20" class="exam-size-btn rounded-lg border px-2.5 py-1 text-xs font-semibold">20 câu</button>
+              <button data-size="40" class="exam-size-btn rounded-lg border px-2.5 py-1 text-xs font-semibold">40 câu</button>
+              <button data-size="0" class="exam-size-btn rounded-lg border px-2.5 py-1 text-xs font-semibold">Tất cả</button>
+            </div>
+          </div>
+          <button id="btnStartExam" class="mt-4 w-full rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-100">
+            Vào phòng thi thử
+          </button>
+        </div>
+
+        <!-- Card 3: Review Wrong / Bookmarked -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div>
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900">Ôn câu sai &amp; đã lưu</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">Tập trung xử lý lại những câu từng chọn sai hoặc đã gắn sao để không mất điểm.</p>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button id="btnReviewWrong" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
+              Câu sai (<span id="btnWrongCount">0</span>)
+            </button>
+            <button id="btnReviewSaved" class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100">
+              Đã lưu (<span id="btnSavedCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson Selection + Options -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Chọn bài ôn tập</h2>
+            <p class="text-xs text-slate-500">Đã chọn <span id="selectedCountText" class="font-semibold text-brand-700">145</span> câu hỏi</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button id="btnSelectAllLessons" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-100">Chọn tất cả</button>
+            <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50">
+              <input id="chkShuffleQ" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 accent-indigo-700" />
+              Trộn câu
+            </label>
+            <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50">
+              <input id="chkShuffleOpt" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 accent-indigo-700" />
+              Trộn đáp án
+            </label>
+            <button id="btnResetProgress" class="rounded-lg border border-slate-200 px-2.5 py-1.5 font-medium text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+
+        <div id="lessonList" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="viewQuiz" class="hidden fade-in">
+      <!-- Quiz Header Bar -->
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <button id="btnQuizBack" class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100" title="Quay lại">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <div id="quizModeBadge" class="text-[11px] font-bold uppercase tracking-wide text-brand-700">Luyện tập</div>
+            <div id="quizCounter" class="text-sm font-bold text-slate-900">Câu 1 / 30</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="quizTimerBox" class="hidden items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="quizTimer">00:00</span>
+          </div>
+          <button id="btnTogglePalette" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+            Bảng câu hỏi
+          </button>
+          <button id="btnSubmitQuiz" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div id="quizProgressBar" class="h-full rounded-full bg-brand-600 transition-all duration-200" style="width: 0%"></div>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-12">
+        <!-- Main Question Card -->
+        <div class="lg:col-span-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <span id="qLessonTag" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700"></span>
+              <button id="btnBookmark" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-amber-50 hover:text-amber-700">
+                <svg id="bookmarkIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                <span id="bookmarkText">Lưu</span>
+              </button>
+            </div>
+
+            <h2 id="qText" class="text-base font-bold leading-relaxed text-slate-900 sm:text-lg"></h2>
+
+            <div id="optionsContainer" class="mt-5 space-y-2.5"></div>
+
+            <!-- Feedback banner (Practice mode) -->
+            <div id="qFeedback" class="mt-5 hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+            <!-- Nav buttons -->
+            <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+              <button id="btnPrevQ" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                Câu trước
+              </button>
+              <div class="hidden text-[11px] text-slate-400 sm:block">Phím tắt: A–D / 1–4 chọn • ← → chuyển</div>
+              <button id="btnNextQ" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:opacity-40">
+                Câu sau
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside id="palettePanel" class="lg:col-span-4 hidden lg:block">
+          <div class="sticky top-20 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Danh sách câu</h3>
+              <span id="paletteAnsweredText" class="text-xs font-semibold text-slate-500">0 / 0</span>
+            </div>
+            <div id="paletteGrid" class="grid max-h-[60vh] grid-cols-6 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-8 lg:grid-cols-5"></div>
+            <div class="mt-4 flex flex-wrap gap-3 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+              <span class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-emerald-500"></span>Đúng</span>
+              <span class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-rose-500"></span>Sai</span>
+              <span class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-brand-600"></span>Đã chọn</span>
+              <span class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-amber-100"></span>Đã lưu</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="viewResult" class="hidden fade-in space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+        <div class="mx-auto mb-3 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-2xl font-extrabold text-brand-700" id="resScoreBadge">
+          0.0
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Hoàn thành bài làm!</h2>
+        <p id="resSubtitle" class="mt-1 text-sm text-slate-600"></p>
+
+        <div class="mx-auto mt-6 grid max-w-lg grid-cols-3 gap-3">
+          <div class="rounded-xl bg-emerald-50 p-3">
+            <div id="resCorrect" class="text-xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-medium text-emerald-800">Đúng</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 p-3">
+            <div id="resWrong" class="text-xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-medium text-rose-800">Sai</div>
+          </div>
+          <div class="rounded-xl bg-slate-100 p-3">
+            <div id="resSkipped" class="text-xl font-extrabold text-slate-700">0</div>
+            <div class="text-xs font-medium text-slate-600">Bỏ trống</div>
+          </div>
+        </div>
+
+        <div id="resLessonBreakdown" class="mx-auto mt-6 max-w-xl space-y-2.5 text-left"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btnResultReviewWrong" class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700">
+            Làm lại câu sai
+          </button>
+          <button id="btnResultInspect" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+            Xem lại chi tiết
+          </button>
+          <button id="btnResultHome" class="rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+
+      <div id="resultDetailList" class="hidden space-y-3"></div>
+    </section>
+
+    <!-- ==================== BANK VIEW ==================== -->
+    <section id="viewBank" class="hidden fade-in space-y-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <input id="bankSearch" type="text" placeholder="Tìm kiếm câu hỏi, năm, sự kiện (ví dụ: 1967, Băng Cốc, Đồng khởi)..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:bg-white sm:max-w-md" />
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="bankLessonFilter" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500">
+              <option value="all">Tất cả 5 bài (145 câu)</option>
+            </select>
+            <label class="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+              <input id="chkBankShowAnswer" type="checkbox" checked class="h-3.5 w-3.5 rounded accent-emerald-600" />
+              Hiện đáp án
+            </label>
+          </div>
+        </div>
+        <div id="bankCount" class="mt-2.5 text-xs font-medium text-slate-500"></div>
+      </div>
+
+      <div id="bankList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[2px]">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+      <h3 id="modalTitle" class="text-base font-bold text-slate-900">Xác nhận</h3>
+      <p id="modalMsg" class="mt-1.5 text-sm text-slate-600"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="modalCancel" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Huỷ</button>
+        <button id="modalOk" class="rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"></div>
+
+  <script>
+    const RAW_DATA = {"lessons": ["BÀI 4: ASEAN", "BÀI 5. CỘNG ĐỒNG ASEAN", "BÀI 6. CÁCH MẠNG THÁNG TÁM", "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ"], "questions": [{"id": 1, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 1, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 trong bối cảnh", "options": {"A": "Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh.", "B": "một số tổ chức hợp tác mang tính khu vực đã ra đời.", "C": "Việt Nam đã kết thúc cuộc kháng chiến chống Mĩ.", "D": "trật tự hai cực Ianta đã sụp đổ hoàn toàn."}, "answer": "B"}, {"id": 2, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 2, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 trong bối cảnh", "options": {"A": "Cuộc cách mạng khoa học kĩ thuật hiện đại diễn ra mạnh mẽ.", "B": "Việt Nam đã kết thúc cuộc kháng chiến chống Mĩ.", "C": "trật tự hai cực Ianta đã sụp đổ hoàn toàn.", "D": "Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh."}, "answer": "A"}, {"id": 3, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 3, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 trong bối cảnh", "options": {"A": "trật tự hai cực Ianta đã sụp đổ hoàn toàn.", "B": "Việt Nam đã kết thúc cuộc kháng chiến chống Mĩ.", "C": "Khối thị trường chung châu Âu đang có nhiều khởi sắc.", "D": "Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh."}, "answer": "C"}, {"id": 4, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 4, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 trong bối cảnh", "options": {"A": "nhiều nước ở Đông Nam Á đã giành được độc lập.", "B": "Việt Nam đã kết thúc cuộc kháng chiến chống Mĩ.", "C": "Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh.", "D": "trật tự hai cực Ianta đã sụp đổ hoàn toàn."}, "answer": "A"}, {"id": 5, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 5, "question": "Tổ chức Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 trong hoàn cảnh nào sau đây?", "options": {"A": "Xu thế toàn cầu hóa ảnh hưởng mạnh mẽ đến khu vực.", "B": "Nền kinh tế các nước vẫn còn nghèo nàn, lạc hậu.", "C": "Tất cả các nước Đông Nam Á giành được độc lập.", "D": "Những mâu thuẫn trong khu vực lên tới đỉnh điểm."}, "answer": "B"}, {"id": 6, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 6, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) ra đời trong hoàn cảnh nào sau đây?", "options": {"A": "Thế giới và khu vực đang có những chuyển biến quan trọng.", "B": "Tất cả các nước khu vực Đông Nam Á đều giành được độc lập.", "C": "Chiến tranh lạnh kết thúc, các dân tộc đang hòa hợp, hòa giải.", "D": "Xu thế hòa hoãn Đông - Tây trở thành chủ đạo trên thế giới."}, "answer": "A"}, {"id": 7, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 7, "question": "Hiệp hội các quốc gia Đông Nam Á được thành lập năm 1967 tại", "options": {"A": "Ma-ni-la (Phi-lip-pin).", "B": "Cua-la Lăm-pơ (Ma-lai-xi-a).", "C": "Ba-li (In-đô-nê-xi-a).", "D": "Băng Cốc (Thái Lan)."}, "answer": "D"}, {"id": 8, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 8, "question": "Ngày 8 - 8 - 1967, tại Băng - Cốc (Thái Lan) đã diễn ra sự kiện nào dưới đây của ASEAN?", "options": {"A": "Tuyên bố thành lập tổ chức ASEAN.", "B": "Vấn đề Cam-pu-chia được giải quyết.", "C": "Lễ kết nạp Việt Nam làm thành viên.", "D": "Hiệp ước Ba-li đã được thông qua."}, "answer": "A"}, {"id": 9, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 9, "question": "Văn kiện nào đã nêu rõ mục đích thành lập của tổ chức ASEAN?", "options": {"A": "Tuyên bố ASEAN.", "B": "Hiệp định Giơ-ne-vơ.", "C": "Hiệp định Paris.", "D": "Tuyên bố Lahay."}, "answer": "A"}, {"id": 10, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 10, "question": "Một trong những quốc gia tham gia sáng lập tổ chức ASEAN (1967) là", "options": {"A": "Cam-pu-chia.", "B": "Việt Nam.", "C": "Thái Lan.", "D": "Bru-nây."}, "answer": "C"}, {"id": 11, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 11, "question": "Mục tiêu ban đầu của tổ chức ASEAN là", "options": {"A": "phát triển kinh tế và chính trị.", "B": "phát triển kinh tế và văn hóa.", "C": "hợp tác về an ninh và chính trị.", "D": "hợp tác về chính trị và văn hóa."}, "answer": "B"}, {"id": 12, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 12, "question": "Trong giai đoạn nào, tổ chức ASEAN tập trung chủ yếu vào hợp tác chính trị - an ninh “xây dựng lòng tin và học cách hòa giải”?", "options": {"A": "Giai đoạn 1967 - 1976.", "B": "Giai đoạn 1976 - 1999.", "C": "Giai đoạn 1999 - 2015.", "D": "Giai đoạn 2015 đến nay."}, "answer": "A"}, {"id": 13, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 13, "question": "Tháng 8 - 1967, Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập là biểu hiện rõ nét của xu thế nào?", "options": {"A": "Toàn cầu hóa.", "B": "Hòa hoãn Đông-Tây.", "C": "Đa cực, nhiều trung tâm", "D": "Liên kết khu vực."}, "answer": "D"}, {"id": 14, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 14, "question": "Tổ chức ASEAN xác định mục tiêu thúc đẩy hòa bình và ổn định khu vực thông qua việc", "options": {"A": "tôn trọng công lý và luật pháp quốc tế.", "B": "đề cao công tác nghiên cứu Đông Nam Á.", "C": "giúp đỡ lẫn nhau về mặt kinh tế, văn hóa.", "D": "ra sức mở rộng quan hệ với các cường quốc."}, "answer": "A"}, {"id": 15, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 15, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) ra đời năm 1967 nhằm đáp ứng nhu cầu", "options": {"A": "tạo sự cân bằng sức mạnh với Mĩ.", "B": "tăng cường sức mạnh quân sự.", "C": "đoàn kết để giải phóng dân tộc.", "D": "hợp tác để cùng phát triển."}, "answer": "D"}, {"id": 16, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 16, "question": "Điều kiện tiên quyết đưa đến sự thành lập tổ chức ASEAN năm 1967 là các quốc gia thành viên", "options": {"A": "đều có nền kinh tế phát triển.", "B": "đều đã giành được độc lập.", "C": "có sự tương đồng về ngôn ngữ và văn hóa.", "D": "đều chịu ảnh hưởng của các cường quốc."}, "answer": "B"}, {"id": 17, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 17, "question": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 khi", "options": {"A": "các nước trong khu vực Đông Nam Á giành độc lập hoàn toàn.", "B": "cuộc chiến tranh xâm lược Việt Nam của Mĩ thất bại.", "C": "một số tổ chức khu vực đã ra đời ở Đông Nam Á", "D": "Liên Xô và Mĩ đã tuyên bố chấm dứt Chiến tranh lạnh."}, "answer": "C"}, {"id": 18, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 18, "question": "Một trong những mục tiêu quan trọng của tổ chức ASEAN là", "options": {"A": "xóa bỏ áp bức bóc lột và nghèo nàn lạc hậu.", "B": "xây dựng khối liên minh chính trị và quân sự.", "C": "xây dựng khối liên minh kinh tế và quân sự.", "D": "tăng cường hợp tác phát triển kinh tế và văn hóa."}, "answer": "D"}, {"id": 19, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 19, "question": "“Thúc đẩy sự cộng tác tích cực và giúp đỡ lẫn nhau trong các vấn đề cùng quan tâm ở các lĩnh vực: kinh tế, xã hội, văn hóa, khoa học – kĩ thuật và hành chính,…”", "options": {"A": "mục đích thành lập của tổ chức ASEAN.", "B": "nguyên tắc hoạt động của tổ chức ASEAN.", "C": "thời cơ khi Việt Nam gia nhập ASEAN.", "D": "triển vọng và thách thức của tổ chức ASEAN."}, "answer": "A"}, {"id": 20, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 20, "question": "“Nỗ lực phát triển khu vực Đông Nam Á thành khu vực hòa bình, tự do, thịnh vượng và thống nhất tất cả các nước thành viên” là mục đích của tổ chức nào sau đây?", "options": {"A": "Hiệp hội Đông Nam Á (ASA)", "B": "Tổ chức MAPHILINDO", "C": "Hiệp hội các quốc gia Đông Nam Á (ASEAN)", "D": "Tổ chức Liên hợp quốc (UN)"}, "answer": "C"}, {"id": 21, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 21, "question": "Từ năm 1976 đến năm 1999 là giai đoạn tổ chức ASEAN", "options": {"A": "hoàn thiện cơ cấu tổ chức, tăng cường hợp tác quốc tế.", "B": "xây dựng và phát triển cộng đồng ASEAN vững mạnh.", "C": "thành lập và bước đầu phát triển về cơ cấu tổ chức.", "D": "ổn định chính trị khu vực và mở rộng thành viên."}, "answer": "D"}, {"id": 22, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 22, "question": "Sự kiện lịch sử nào sau đây đánh dấu ASEAN đã phát triển từ ASEAN 5 lên ASEAN 10?", "options": {"A": "Việt Nam gia nhập ASEAN.", "B": "Cam-pu-chia gia nhập ASEAN.", "C": "Bản Hiến chương ASEAN được thông qua.", "D": "Hiệp ước Ba-li được kí kết."}, "answer": "B"}, {"id": 23, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 23, "question": "Từ năm 1967 đến năm 1976 là giai đoạn tổ chức ASEAN", "options": {"A": "hoàn thiện cơ cấu tổ chức, tăng cường hợp tác quốc tế.", "B": "xây dựng và phát triển cộng đồng ASEAN vững mạnh.", "C": "thành lập và bước đầu phát triển về cơ cấu tổ chức.", "D": "ra sức mở rộng thành viên và nâng cao vị thế quốc tế."}, "answer": "C"}, {"id": 24, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 24, "question": "Từ năm 1967 đến năm 1976, ASEAN có hoạt động nào sau đây?", "options": {"A": "Thông qua bản Hiến chương ASEAN.", "B": "Ra tuyên bố về khu vực hòa bình, tự do và trung lập.", "C": "Lần lượt kết nạp Bru-nây và Việt Nam làm thành viên.", "D": "Ra tuyên bố về việc xây dựng Cộng đồng ASEAN."}, "answer": "B"}, {"id": 25, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 25, "question": "Nội dung nào sau đây không phản ánh vai trò của tổ chức ASEAN đối với khu vực Đông Nam Á?", "options": {"A": "Là nhân tố hàng đầu đảm bảo môi trường hoà bình, ổn định ở khu vực.", "B": "Quyết định sự phát triển kinh tế-xã hội của các quốc gia trong khu vực.", "C": "Củng cố và tăng cường quan hệ hợp tác giữa các nước ở trong khu vực.", "D": "Thúc đẩy sự tăng trưởng về kinh tế của các nước thành viên ASEAN."}, "answer": "B"}, {"id": 26, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 26, "question": "Nội dung nào sau đây phản ánh đúng một trong những đóng góp của Việt Nam đối với sự phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)?", "options": {"A": "Việt Nam tích cực tham gia và thúc đẩy quá trình mở rộng thành viên của ASEAN.", "B": "Việt Nam là một trong những nước tham gia sáng lập và dẫn dắt ASEAN ngay từ đầu.", "C": "Việt Nam đề xuất và thiết lập liên minh quân sự vững mạnh trong khối ASEAN.", "D": "Việt Nam đã mở ra triển vọng cho sự liên kết trong toàn khu vực Đông Nam Á."}, "answer": "A"}, {"id": 27, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 27, "question": "Nội dung nào không phản ánh đúng những cơ hội khi Việt Nam gia nhập tổ chức ASEAN?", "options": {"A": "Thu hút vốn đầu tư và khoa học-công nghệ tiên tiến.", "B": "Tăng cường giao lưu về mọi mặt và mở rộng thị trường.", "C": "Đẩy mạnh được công nghiệp hoá, hiện đại hoá đất nước.", "D": "Tranh thủ viện trợ để giải quyết khó khăn ở trong nước."}, "answer": "D"}, {"id": 28, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 28, "question": "Việt Nam gia nhập ASEAN có ý nghĩa gì?", "options": {"A": "Chứng tỏ sự hợp tác giữa các thành viên ASEAN ngày càng có hiệu quả.", "B": "Mở ra triển vọng cho sự liên kết toàn khu vực Đông Nam Á.", "C": "Chứng tỏ sự đối đầu về ý thức hệ tư tưởng - chính trị - quân sự.", "D": "ASEAN đã trở thành một liên minh kinh tế - chính trị."}, "answer": "B"}, {"id": 29, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 29, "question": "Câu nói “Biến Đông Dương từ chiến trường thành thị trường” của Thủ tướng Thái Lan Cha-ti-chai Chu-ha-van đề cập đến nội dung nào trong quá trình phát triển của ba nước Đông Dương?", "options": {"A": "Nhân dân Đông Dương đoàn kết chống Đế quốc Mĩ xâm lược.", "B": "Nỗ lực đấu tranh xóa bỏ những rào cản để gia nhập ASEAN.", "C": "Quá trình đấu tranh giành độc lập.", "D": "Quá trình tái thiết đất nước sau khi giành độc lập."}, "answer": "B"}, {"id": 30, "lesson": "BÀI 4: ASEAN", "lesson_idx": 0, "num": 30, "question": "So với Liên hợp quốc, Hiệp hội các quốc gia Đông Nam Á có điểm khác là", "options": {"A": "một tổ chức khu vực, ra đời trong chiến tranh lạnh.", "B": "có các mục tiêu và nguyên tắc hoạt động cụ thể.", "C": "nhằm duy trì hoà bình và an ninh.", "D": "có sự đa dạng về thể chế chính trị."}, "answer": "A"}, {"id": 31, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 1, "question": "Ý tưởng xây dựng Cộng đồng ASEAN được khởi nguồn từ khi", "options": {"A": "ASEAN được thành lập (1967).", "B": "Hội nghị cấp cao ASEAN không chính thức (1997).", "C": "Tuyên bố Ba li II được thông qua (2003).", "D": "Hội nghị cấp cao ASEAN lần thứ 12 (2007)."}, "answer": "A"}, {"id": 32, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 2, "question": "Ý tưởng xây dựng Cộng đồng ASEAN được khởi nguồn từ khi", "options": {"A": "các nước ASEAN kí Hiệp ước Ba-li (1976).", "B": "thành lập tổ chức ASEAN tại Băng Cốc (1967).", "C": "“vấn đề Cam-pu-chia” được giải quyết (1993).", "D": "ASEAN kết nạp đủ số lượng thành viên (1999)."}, "answer": "B"}, {"id": 33, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 3, "question": "Ý tưởng xây dựng Cộng đồng ASEAN lần đầu tiên được đề ra trong văn kiện nào?", "options": {"A": "Tuyên bố Cua-la Lăm-pơ (1971).", "B": "Tuyên bố Băng Cốc (1967).", "C": "Hiến chương ASEAN (2007).", "D": "Hiệp ước Ba-li (1976)."}, "answer": "B"}, {"id": 34, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 4, "question": "Mục tiêu “xây dựng một cộng đồng thịnh vượng và hòa bình ở Đông Nam Á” được đề ra năm 1967 trong văn kiện nào sau đây của tổ chức ASEAN?", "options": {"A": "Hiệp ước Ba-li.", "B": "Tuyên bố Băng Cốc.", "C": "Hiến chương ASEAN.", "D": "Tầm nhìn ASEAN 2020."}, "answer": "B"}, {"id": 35, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 5, "question": "Nội dung chủ yếu của Tuyên bố Băng Cốc (1967) nêu mục tiêu xây dựng ở Đông Nam Á", "options": {"A": "một khu vực có mối liên hệ chặt chẽ về lịch sử.", "B": "một cộng đồng thịnh vượng và hòa bình.", "C": "một cộng đồng có một bản sắc văn hóa chung.", "D": "một khu vực mậu dịch tự do trong vòng 20 năm."}, "answer": "B"}, {"id": 36, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 6, "question": "Năm 2015, sự kiện nào sau đây diễn ra ở khu vực Đông Nam Á?", "options": {"A": "Cộng đồng ASEAN chính thức thành lập.", "B": "Tổ chức Hiệp ước Bắc Đại Tây Dương ra đời.", "C": "Lào và Campuchia gia nhập tổ chức ASEAN.", "D": "Chế độ phân biệt chủng tộc sụp đổ hoàn toàn."}, "answer": "A"}, {"id": 37, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 7, "question": "Trong Tuyên bố Băng Cốc (1967), các nước thành viên ASEAN đã nêu ra mục tiêu nào sau đây ở Đông Nam Á?", "options": {"A": "Nỗ lực xây dựng khối phòng thủ chung ở khu vực.", "B": "Liên kết về kinh tế, tiền tệ, đối ngoại, an ninh chung.", "C": "Phát triển ASEAN thành một tổ chức quân sự mạnh.", "D": "Xây dựng một cộng đồng hòa bình và thịnh vượng."}, "answer": "D"}, {"id": 38, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 8, "question": "Nội dung nào sau đây là một trong những mục tiêu của Cộng đồng ASEAN (2015)?", "options": {"A": "Thiết lập quan hệ hợp tác với tất cả các liên minh về quân sự thế giới.", "B": "Đưa tốc độ tăng trưởng kinh tế của ASEAN nhanh và cao nhất thế giới.", "C": "Đưa ASEAN trở thành tổ chức hợp tác liên chính phủ có liên kết sâu rộng.", "D": "Thúc đẩy hợp tác kinh tế trong nội khối, hạn chế mở rộng hợp tác quốc tế."}, "answer": "C"}, {"id": 39, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 9, "question": "Mục tiêu xây dựng Cộng đồng ASEAN là", "options": {"A": "biến ASEAN thành tổ chức hợp tác mạnh nhất.", "B": "các nước đoàn kết giúp đỡ nhau khi bị xâm lược.", "C": "củng cố khối đoàn kết của ASEAN trên vấn đề quân sự.", "D": "đưa ASEAN trở thành một cộng đồng ràng buộc hơn."}, "answer": "D"}, {"id": 40, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 10, "question": "Một trong những nội dung phản ánh nguyện vọng của các nước Đông Nam Á khi xây dựng Cộng đồng ASEAN là", "options": {"A": "thiết lập một liên minh quân sự Đông Nam Á.", "B": "một khu vực Đông Nam Á hữu nghị, hợp tác.", "C": "đoàn kết, hợp tác gạt bỏ ảnh hưởng của Pháp.", "D": "liên kết, hợp tác toàn diện chặt chẽ về mọi mặt."}, "answer": "B"}, {"id": 41, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 11, "question": "Một trong những trụ cột của Cộng đồng ASEAN là", "options": {"A": "Cộng đồng Chính trị - An ninh.", "B": "Cộng đồng Than thép.", "C": "Cộng đồng Năng lượng nguyên tử.", "D": "Cộng đồng Giáo dục."}, "answer": "A"}, {"id": 42, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 12, "question": "Nội dung nào không phải là trụ cột của Cộng đồng ASEAN?", "options": {"A": "Cộng đồng Chính trị - An ninh.", "B": "Cộng đồng Năng lượng nguyên tử.", "C": "Cộng đồng Kinh tế.", "D": "Cộng đồng Văn hóa – Xã hội."}, "answer": "B"}, {"id": 43, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 13, "question": "Hoạt động của Cộng đồng kinh tế ASEAN có tác động như thế nào đến thị trường các nước?", "options": {"A": "Thúc đẩy sự độc quyền về hàng hóa các nước.", "B": "Thúc đẩy chính sách cạnh tranh về kinh tế.", "C": "Hạn chế sự phát triển của thương mại điện tử.", "D": "Đảm bảo lợi ích trong sở hữu trí tuệ."}, "answer": "B"}, {"id": 44, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 14, "question": "“Tạo sự hài hòa, bình đẳng và công bằng xã hội, nâng cao ý thức về cộng đồng và bản sắc chung ASEAN” là mục tiêu hoạt động của", "options": {"A": "Cộng đồng Kinh tế ASEAN.", "B": "Cộng đồng Văn hóa – Xã hội ASEAN.", "C": "Cộng đồng Chính trị - An ninh ASEAN.", "D": "Cộng đồng Chính trị - Xã hội ASEAN."}, "answer": "B"}, {"id": 45, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 15, "question": "Một trong những nội dung chính của Cộng đồng Văn hóa – Xã hội ASEAN là", "options": {"A": "Tạo dựng bản sắc của các nước.", "B": "Nới rộng khoảng cách phát triển.", "C": "Xây dựng thị trường thống nhất.", "D": "Phát triển con người."}, "answer": "D"}, {"id": 46, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 16, "question": "Về hoạt động, Cộng đồng Văn hóa - Xã hội ASEAN không có nội dung nào sau đây?", "options": {"A": "Thúc đẩy hòa bình, hợp tác khu vực.", "B": "Phúc lợi và bảo hiểm xã hội.", "C": "Bảo đảm môi trường bền vững.", "D": "Bảo đảm các quyền công bằng xã hội."}, "answer": "A"}, {"id": 47, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 17, "question": "Trong quá trình phát triển, Cộng đồng ASEAN gặp phải những thách thức nào sau đây?", "options": {"A": "Khoảng cách về địa lí giữa hai nhóm nước lục địa và hải đảo.", "B": "Nhiều nước chưa tham gia các diễn đàn kinh tế lớn trên thế giới.", "C": "Chưa có chiến lược mở rộng quan hệ hợp tác ngoài khu vực.", "D": "Sự đa dạng chế độ chính trị và đường lối chiến lược ở mỗi nước."}, "answer": "D"}, {"id": 48, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 18, "question": "Nội dung nào sau đây không phải là một trong những thách thức của Cộng đồng ASEAN?", "options": {"A": "Sự chênh lệch về trình độ phát triển giữa các nước.", "B": "Tình hình biển Đông đang trở nên phức tạp.", "C": "Chưa có vị thế trong khu vực và trên thế giới.", "D": "Có sự đa dạng về chế độ chính trị giữa các nước."}, "answer": "C"}, {"id": 49, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 19, "question": "Cơ sở pháp lí cho việc xây dựng cộng đồng ASEAN là văn kiện", "options": {"A": "Tuyên bố Băng Cốc (1967).", "B": "Hiến chương ASEAN (2007).", "C": "Tầm nhìn ASEAN 2020 (1997).", "D": "Tuyên bố Cua-la Lăm-pơ (2015)."}, "answer": "B"}, {"id": 50, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 20, "question": "Nội dung nào sau đây phản ánh đúng ý nghĩa sự ra đời của văn kiện Tầm nhìn ASEAN 2020?", "options": {"A": "Lần đầu tiên xác định được nguyên tắc trong quan hệ giữa các nước.", "B": "Chứng tỏ việc triển khai xây dựng Cộng đồng ASEAN đã hoàn thành cơ bản.", "C": "Định hướng cho sự phát triển trong tương lai của tổ chức ASEAN.", "D": "Đánh dấu hoàn thành quá trình mở rộng ASEAN ra toàn khu vực Đông Nam Á."}, "answer": "C"}, {"id": 51, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 21, "question": "ASEAN chính thức khẳng định ý tưởng xây dựng Cộng đồng khi đã", "options": {"A": "kết nạp đầy đủ tất cả các quốc gia trong khu vực Đông Nam Á.", "B": "đạt được những thành tựu nhất định trong quá trình phát triển.", "C": "xóa bỏ hết mâu thuẫn song phương và đa phương trong khu vực.", "D": "xóa bỏ hoàn toàn hàng rào thuế quan trong buôn bán giữa các nước."}, "answer": "B"}, {"id": 52, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 22, "question": "Nội dung nào sau đây là những việc mà Cộng đồng ASEAN cần thực hiện để đạt được những mục tiêu đề ra?", "options": {"A": "Xóa bỏ những hiềm khích, cân bằng lợi ích giữa các thành viên.", "B": "Quá trình liên kết cần sâu rộng hơn nữa nhất là an ninh và quân sự.", "C": "Xây dựng khối thị trường chung miễn thuế, không rào cản bảo hộ.", "D": "Miễn thị thực nhập cảnh cho tất cả công dân Cộng đồng ASEAN."}, "answer": "A"}, {"id": 53, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 23, "question": "Ý nào dưới đây giải thích không đúng về lí do dẫn đến sự ra đời của Hiệp hội các quốc gia Đông Nam Á (ASEAN)?", "options": {"A": "Các nước trong khu vực gặp nhiều khó khăn, đặt ra nhu cầu hợp tác cùng phát triển.", "B": "Muốn liên kết với nhau để hạn chế ảnh hưởng của các cường quốc bên ngoài đối với khu vực.", "C": "Sự hoạt động hiệu quả của các tổ chức hợp tác khu vực trên thế giới đã cổ vũ.", "D": "Trước tham vọng của Trung Quốc trong vấn đề biển Đông, buộc các nước phải liên kết lại."}, "answer": "D"}, {"id": 54, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 24, "question": "Nguyên nhân cơ bản đã gắn kết các quốc gia thành viên ASEAN cùng thực hiện mục tiêu chung vì một Đông Nam Á hòa bình, ổn định và thịnh vượng?", "options": {"A": "Sự liên kết chặt chẽ, giúp đỡ nhau cùng phát triển.", "B": "Sự đoàn kết, đồng thuận và thống nhất trong đa dạng.", "C": "Sự mở rộng quan hệ đối tác bên ngoài khu vực.", "D": "Sự tác động của tình hình thế giới sau chiến tranh lạnh."}, "answer": "B"}, {"id": 55, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 25, "question": "Nội dung nào sau đây là điểm chung của ba trụ cột trong Cộng đồng ASEAN?", "options": {"A": "Ra đời trong bối cảnh các tổ chức khu vực bắt đầu xuất hiện trên thế giới.", "B": "Được xây dựng trên nền tảng những thành quả hợp tác đã đạt được.", "C": "Thành lập theo quyết định của Hội nghị cấp cao ASEAN lần thứ 37.", "D": "Mục tiêu trực tiếp là xây dựng khu vực kinh tế có sức cạnh tranh cao."}, "answer": "B"}, {"id": 56, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 26, "question": "Nội dung nào sau đây phản ánh đúng mối quan hệ giữa ba trụ cột của Cộng đồng ASEAN?", "options": {"A": "Ba trụ cột nối tiếp nhau ra đời, bổ sung cho nhau.", "B": "Các trụ cột tồn tại độc lập, thực hiện nhiệm vụ riêng.", "C": "Mỗi trụ cột có mục tiêu riêng, bổ sung hỗ trợ lẫn nhau.", "D": "Cộng đồng Văn hóa - xã hội quyết định sự phát triển."}, "answer": "C"}, {"id": 57, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 27, "question": "Nhận xét nào sau đây là đúng về quá trình xây dựng Cộng đồng ASEAN?", "options": {"A": "Kế hoạch xây dựng Cộng đồng ASEAN được đề ra ngay khi thành lập tổ chức ASEAN.", "B": "Việc hiện thực hóa Cộng đồng ASEAN tạo ra dấu mốc trong tiến trình liên kết khu vực", "C": "Quá trình hiện thực hóa ý tưởng Cộng đồng ASEAN không chịu tác động từ bên ngoài.", "D": "Sự đồng nhất về văn hóa và thể chế chính trị là cơ sở thành lập Cộng đồng ASEAN."}, "answer": "B"}, {"id": 58, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 28, "question": "Nội dung nào sau đây phản ánh không đúng vai trò của Cộng đồng Chính trị - An ninh ASEAN (APSC)?", "options": {"A": "Đẩy mạnh liên kết nội khối, duy trì được vai trò trung tâm của ASEAN.", "B": "Xử lý những thách thức an ninh chung vì hòa bình, ổn định trong khu vực.", "C": "Xây dựng tình đoàn kết và thống nhất bền lâu giữa các quốc gia và dân tộc.", "D": "Là yếu tố then chốt đảm bảo hòa bình ổn định lâu dài cho khu vực Đông Nam Á."}, "answer": "C"}, {"id": 59, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 29, "question": "Nhận xét nào sau đây không đúng khi nói về mối quan hệ giữa ba trụ cột trong Cộng đồng ASEAN?", "options": {"A": "Tương hỗ cùng tạo dựng bản sắc chung, xây dựng một cộng đồng phát triển.", "B": "Cùng nhau xây dựng một tổ chức hợp tác liên chính phủ, có tư cách pháp nhân.", "C": "Cùng xây dựng một tổ chức hợp tác siêu chính phủ có liên kết sâu rộng.", "D": "Gắn kết, xây dựng khu vực Đông Nam Á hoà bình, ổn định và thịnh vượng."}, "answer": "C"}, {"id": 60, "lesson": "BÀI 5. CỘNG ĐỒNG ASEAN", "lesson_idx": 1, "num": 30, "question": "Nhận xét nào sau đây là đúng về quá trình thành lập Cộng đồng ASEAN?", "options": {"A": "Cộng đồng ASEAN ra đời là kết quả của quá trình chuẩn bị lâu dài.", "B": "Sự tương đồng về thể chế chính trị là cơ sở thành lập Cộng đồng ASEAN.", "C": "Quá trình thành lập Cộng đồng ASEAN không chịu tác động từ bên ngoài.", "D": "Kế hoạch xây dựng Cộng đồng ASEAN được đề ra ngay khi thành lập tổ chức."}, "answer": "A"}, {"id": 61, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 1, "question": "Sự kiện nào sau đây đánh dấu chế độ phong kiến Việt Nam hoàn toàn sụp đổ?", "options": {"A": "Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập.", "B": "Vua Bảo Đại tuyên bố thoái vị.", "C": "Thủ đô Hà Nội được giải phóng.", "D": "Ủy ban khởi nghĩa toàn quốc được thành lập."}, "answer": "B"}, {"id": 62, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 2, "question": "Thời cơ “ngàn năm có một” để nhân dân Việt Nam tiến hành Tổng khởi nghĩa giành chính quyền năm 1945 kết thúc khi", "options": {"A": "Quân Đồng minh vào Đông Dương giải giáp quân đội Nhật.", "B": "Thực dân Pháp bắt đầu nổ súng xâm lược trở lại Việt Nam.", "C": "Pháp cùng thực dân Anh đánh phá chính quyền cách mạng.", "D": "Nhật giao Đông Dương cho quân Trung Hoa Dân quốc."}, "answer": "A"}, {"id": 63, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 3, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam thắng lợi đã góp phần vào", "options": {"A": "sự suy yếu chủ nghĩa thực dân.", "B": "thắng lợi của cách mạng Châu Á.", "C": "phong trào công nhân thế giới.", "D": "chiến thắng chống chủ nghĩa phát xít."}, "answer": "D"}, {"id": 64, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 4, "question": "Thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam có ý nghĩa lịch sử nào sau đây?", "options": {"A": "Đánh dấu sự sụp đổ hoàn toàn của chủ nghĩa thực dân ở Việt Nam.", "B": "Mở ra kỉ nguyên độc lập, tự do và phát triển dưới chế độ cộng hoà.", "C": "Xoá bỏ hoàn toàn mọi tàn tích của chế độ phong kiến ở Việt Nam.", "D": "Chấm dứt ách thống trị của chủ nghĩa thực dân mới ở Việt Nam."}, "answer": "B"}, {"id": 65, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 5, "question": "Nội dung nào sau đây là một trong những nguyên nhân khách quan dẫn đến thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?", "options": {"A": "Sự ủng hộ, giúp đỡ vật chất và tinh thần của phe xã hội chủ nghĩa.", "B": "Thắng lợi của phe Đồng minh trong cuộc chiến chống chủ nghĩa phát xít.", "C": "Vai trò lãnh đạo sáng suốt, sáng tạo của Đảng Cộng sản Đông Dương.", "D": "Tinh thần yêu nước, đoàn kết trong đấu tranh của nhân dân Việt Nam."}, "answer": "B"}, {"id": 66, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 6, "question": "Nội dung nào sau đây là một trong những nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?", "options": {"A": "Sự giúp đỡ, ủng hộ về vật chất và tinh thần của Liên Xô và Đông Âu.", "B": "Sự trưởng thành trong chiến đấu của lực lượng vũ trang ba thứ quân.", "C": "Quá trình chuẩn bị chu đáo, đầy đủ của Đảng Cộng sản.", "D": "Có sự kết hợp sáng tạo giữa cuộc tổng khởi nghĩa và tổng công kích."}, "answer": "C"}, {"id": 67, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 7, "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945, Đảng Cộng sản Đông Dương xây dựng lực lượng ở nông thôn vì đây là địa bàn", "options": {"A": "tập trung toàn bộ căn cứ địa của cách mạng.", "B": "tập trung thông tin, giúp nắm bắt tình hình thuận lợi.", "C": "địch có nhiều sơ hở, địa hình thuận lợi cho việc tổ chức.", "D": "xây dựng hầu hết các cơ quan đầu não của kẻ thù."}, "answer": "C"}, {"id": 68, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 8, "question": "Cuộc Tổng khởi nghĩa giành chính quyền tháng Tám năm 1945 ở Việt Nam diễn ra", "options": {"A": "gấp rút để đẩy lùi những nguy cơ lớn đối với cách mạng Việt Nam.", "B": "trong điều kiện những nguy cơ lớn của cách mạng đã được đẩy lùi.", "C": "trên cả nước, khởi nghĩa ở nông thôn có vai trò quyết định thắng lợi.", "D": "nhanh chóng trong điều kiện hoàn toàn có lợi cho cách mạng Việt Nam."}, "answer": "A"}, {"id": 69, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 9, "question": "Về tính chất, Cách mạng tháng Tám năm 1945 ở Việt Nam được đánh giá là cuộc cách mạng giải phóng dân tộc, đồng thời mang tính dân chủ vì lí do nào sau đây?", "options": {"A": "Là một bộ phận của các lực lượng hoà bình, tiến bộ chống chủ nghĩa phát xít.", "B": "Đã lật đổ chế độ phong kiến và xoá bỏ hoàn toàn các tàn tích của chế độ cũ.", "C": "Hoàn thành mục tiêu chiến lược của cách mạng là độc lập và ruộng đất cho dân cày.", "D": "Cuộc cách mạng thực hiện thành công khẩu hiệu “Người cày có ruộng\" trên cả nước."}, "answer": "A"}, {"id": 70, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 10, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam được đánh giá là cuộc cách mạng giải phóng dân tộc điển hình vì lí do nào sau đây?", "options": {"A": "Quyền lợi của nông dân đã được giải quyết triệt để.", "B": "Đã xoá bỏ mọi cơ sở kinh tế - xã hội của chế độ thực dân.", "C": "Đã xoá bỏ hoàn toàn các tàn dư của chủ nghĩa đế quốc.", "D": "Lập ra nhà nước vì nhân dân, do nhân dân làm chủ."}, "answer": "D"}, {"id": 71, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 11, "question": "Tính chất triệt để của Cách mạng tháng Tám năm 1945 ở Việt Nam thể hiện ở nội dung nào sau đây?", "options": {"A": "Xóa bỏ tất cả các giai cấp bóc lột trong xã hội.", "B": "Giải quyết hai vấn đề “phản đế”, và “điền địa”.", "C": "Hoàn thành cuộc cách mạng tư sản dân quyền.", "D": "Thực hiện thắng lợi vấn đề “giải phóng dân tộc”."}, "answer": "D"}, {"id": 72, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 12, "question": "Trong Cách mạng tháng Tám năm 1945 ở Việt Nam, Hồ Chí Minh và Đảng Cộng sản Đông Dương đã kết hợp sức mạnh dân tộc với sức mạnh thời đại. Sức mạnh thời đại được hiểu là sức mạnh của", "options": {"A": "sự viện trợ từ Liên Xô và Trung Quốc.", "B": "các mặt trận đoàn kết của dân tộc.", "C": "quân Đồng minh chiến thắng phát xít.", "D": "Liên minh nhân dân Việt - Miên - Lào."}, "answer": "C"}, {"id": 73, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 13, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng, ít đổ máu không phải do", "options": {"A": "hoạt động khôn khéo của các lực lượng cách mạng.", "B": "xác định và chớp đúng thời cơ “ngàn năm có một”.", "C": "quá trình chuẩn bị chu đáo suốt 15 năm của Đảng.", "D": "lực lượng vũ trang được xây dựng và trưởng thành."}, "answer": "D"}, {"id": 74, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 14, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam đã góp phần vào chiến thắng chống phát xít trên thế giới vì", "options": {"A": "đã giành chính quyền ở Hà Nội và Sài Gòn sớm nhất.", "B": "lật đổ chế độ phong kiến và nền thống trị của Nhật.", "C": "lật đổ được nền thống trị của phát xít Nhật ở Việt Nam.", "D": "đã lật đổ chế độ phong kiến và nền thống trị của Pháp, Nhật."}, "answer": "C"}, {"id": 75, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 15, "question": "Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam nổ ra trên phạm vi cả nước là do", "options": {"A": "lực lượng cách mạng được Đảng chuẩn bị chu đáo ở cả nông thôn và thành thị.", "B": "quân Đồng minh chuẩn bị vào Đông Dương giải giáp quân Nhật trên cả nước.", "C": "lực lượng trung gian đã ngả hẳn về phía cách mạng trên phạm vi cả nước.", "D": "kẻ thù chính của cách mạng đã đầu hàng trên phạm vi cả nước."}, "answer": "A"}, {"id": 76, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 16, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam có phải là một cuộc cách mạng bạo lực hay không? Vì sao?", "options": {"A": "Không. Vì lực lượng cách mạng chính trong cuộc cách mạng là lực lượng chính trị.", "B": "Có. Vì sử dụng lực lượng chính trị, vũ trang và kết hợp giữa hai lực lượng để đấu tranh.", "C": "Không. Vì cách mạng tháng Tám diễn ra hòa bình, không đổ máu, không dùng bạo lực.", "D": "Có. Vì lực lượng vũ trang là lực lượng quyết định trong quá trình tổng khởi nghĩa."}, "answer": "B"}, {"id": 77, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 17, "question": "Cách mạng tháng Tám năm 1945 ở Việt Nam là một cuộc cách mạng giành chính quyền bằng bạo lực không phải do", "options": {"A": "Lực lượng vũ trang phối hợp với lực lượng Đồng minh trên thế giới.", "B": "Có sự kết hợp của lực lượng chính trị với lực lượng vũ trang.", "C": "Công tác chuẩn bị lực lượng của Đảng diễn ra lâu dài và chu đáo.", "D": "Lực lượng vũ trang mới hình thành, nhưng có vai trò quan trọng."}, "answer": "A"}, {"id": 78, "lesson": "BÀI 6. CÁCH MẠNG THÁNG TÁM", "lesson_idx": 2, "num": 18, "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam khởi nghĩa ở thành thị có ý nghĩa quyết định đến thắng lợi chung trong cả nước vì đây là nơi", "options": {"A": "lực lượng chính trị, lực lượng vũ trang phát triển mạnh nhất.", "B": "tập trung các trung tâm chính trị - kinh tế của kẻ thù.", "C": "quần chúng nhân dân sẵn sàng đứng dậy làm cách mạng.", "D": "chính quyền bù nhìn thân Nhật và phản động ngoan cố nhất."}, "answer": "B"}, {"id": 79, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 1, "question": "Quân đội Anh và Trung Hoa Dân quốc vào Việt Nam sau Cách mạng tháng Tám năm 1945 với tư cách là", "options": {"A": "đại diện của phe Đồng minh.", "B": "đồng minh của Việt Nam.", "C": "đồng minh của Mĩ.", "D": "quân đội Liên Hợp Quốc."}, "answer": "A"}, {"id": 80, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 2, "question": "Theo thỏa thuận tại Hội nghị Pốtxđam, quân Anh vào Việt Nam giải giáp quân đội Nhật từ vĩ tuyến", "options": {"A": "17 trở vào Nam.", "B": "18 trở ra Bắc", "C": "16 trở vào Nam.", "D": "15 trở ra Bắc."}, "answer": "C"}, {"id": 81, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 3, "question": "Sau Cách mạng tháng Tám năm 1945, quân đội quốc gia nào sau đây vào phía Bắc vĩ tuyến 16 của Việt Nam để giải giáp vũ khí quân đội Nhật Bản?", "options": {"A": "Tây Ban Nha.", "B": "Anh.", "C": "Mĩ.", "D": "Trung Hoa Dân quốc."}, "answer": "D"}, {"id": 82, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 4, "question": "Một trong những nội dung Đường lối kháng chiến chống Pháp của Đảng (19-12-1946) là", "options": {"A": "tranh thủ sự ủng hộ của các nước thuộc địa", "B": "tranh thủ sự ủng hộ của các nước Đồng minh.", "C": "tranh thủ sự ủng hộ của quốc tế.", "D": "tranh thủ sự ủng hộ của các nước Tư bản chủ nghĩa."}, "answer": "C"}, {"id": 83, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 5, "question": "Từ sau ngày 19-12-1946 đến ngày 17-2-1947, quân dân Việt Nam đã tiến hành hoạt động quân sự?", "options": {"A": "Chiến đấu ở các đô thị phía Bắc vĩ tuyến 16.", "B": "Mở chiến dịch Việt Bắc.", "C": "Chiến đấu ở các đô thị phía Nam vĩ tuyến 16.", "D": "Mở chiến dịch Biên giới."}, "answer": "A"}, {"id": 84, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 6, "question": "Chiến dịch tấn công lớn đầu tiên của quân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp (1945 – 1954) là chiến dịch", "options": {"A": "Việt Bắc.", "B": "Điện Biên Phủ.", "C": "Biên giới.", "D": "Hồ Chí Minh."}, "answer": "C"}, {"id": 85, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 7, "question": "Sự kiện nào đánh dấu thực dân Pháp mở đầu cuộc chiến tranh xâm lược nước ta lần thứ hai?", "options": {"A": "Pháp xả súng vào nhân dân Sài Gòn- Chợ Lớn (2-9-1945).", "B": "Pháp đánh úp trụ sở Ủy ban nhân dân Nam Bộ.", "C": "Pháp chiếm cơ quan Bộ tài chính.", "D": "Pháp khiêu khích tấn công ta ở Hải Phòng, Lạng Sơn."}, "answer": "B"}, {"id": 86, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 8, "question": "Sau ngày 2-9-1945 lực lượng nào đã giúp thực dân Pháp quay trở lại xâm lược Việt Nam?", "options": {"A": "Quân Anh.", "B": "Quân Nhật.", "C": "Quân Đức.", "D": "Quân Mỹ."}, "answer": "A"}, {"id": 87, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 9, "question": "Đại hội đại biểu lần thứ hai của Đảng Cộng sản Đông Dương (tháng 2/1951) đã quyết định đổi tên Đảng thành", "options": {"A": "Đảng Dân chủ Việt Nam.", "B": "Đảng Lao động Việt Nam.", "C": "Đảng Lập hiến.", "D": "Đảng Cộng sản Việt Nam."}, "answer": "B"}, {"id": 88, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 10, "question": "Quân đội Trung Hoa Dân quốc và Anh vào nước ta sau Cách mạng tháng Tám năm 1945 có nhiệm vụ", "options": {"A": "quân Đồng minh.", "B": "giải giáp phát xít Nhật.", "C": "giải thoát tù binh Pháp.", "D": "trao trả độc lập cho Việt Nam."}, "answer": "B"}, {"id": 89, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 11, "question": "Giới tuyến phân chia phạm vi hoạt động của quân Anh và quân Trung Hoa Dân quốc tại Việt Nam là", "options": {"A": "vĩ tuyến 17.", "B": "vĩ tuyến 38.", "C": "vĩ tuyến 21.", "D": "vĩ tuyến 16."}, "answer": "D"}, {"id": 90, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 12, "question": "Ngay sau khi Cách mạng tháng Tám thành công (1945), nước Việt Nam Dân chủ Cộng hoà phải đối phó với khó khăn nào sau đây?", "options": {"A": "Nhiều quân đội nước ngoài chiếm đóng.", "B": "Mỹ đưa quân viễn chinh vào miền Nam.", "C": "Chưa có lực lượng vũ trang cách mạng.", "D": "Mỹ tăng cường viện trợ cho Pháp."}, "answer": "A"}, {"id": 91, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 13, "question": "Tháng 10-1947, quân Pháp tiến hành chiến dịch tấn công địa bàn nào sau đây?", "options": {"A": "Sài Gòn.", "B": "Điện Biên Phủ.", "C": "Việt Bắc.", "D": "Cao Bằng."}, "answer": "C"}, {"id": 92, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 14, "question": "Vì sao sau Cách mạng tháng Tám (1945), Việt Nam lại đứng trước tình thế “ngàn cân treo sợi tóc”?", "options": {"A": "Do tàn dư văn hóa lạc hậu của chế độ thực dân, phong kiến để lại.", "B": "Cộng đồng quốc tế chưa công nhận nền độc lập của Việt Nam.", "C": "Do phải cùng một lúc đối phó với khó khăn trên tất cả các lĩnh vực.", "D": "Ngân sách tài chính của Việt Nam hầu như trống rỗng, kiệt quệ."}, "answer": "C"}, {"id": 93, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 15, "question": "Đảng xác định Trung Hoa Dân quốc không là kẻ thù chính của Việt Nam sau Cách mạng tháng Tám năm 1945 vì chúng", "options": {"A": "vào nước ta với tư cách là đại diện của phe Đồng minh.", "B": "vào nước ta với âm mưu chỉ cướp lương thực.", "C": "chỉ thực hiện nhiệm vụ giải giáp phát xít Nhật.", "D": "không phải là một nước đế quốc, thực dân."}, "answer": "A"}, {"id": 94, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 16, "question": "Vì sao năm đầu tiên sau Cách mạng tháng Tám (1945), thực dân Anh không phải là kẻ thù chính của cách mạng Việt Nam?", "options": {"A": "Anh tham gia Tổ chức Hiệp ước Bắc Đại Tây Dương.", "B": "Anh phải đối phó với phong trào giải phóng dân tộc ở thuộc địa.", "C": "Trọng tâm chính sách đối ngoại của Anh ở châu Âu.", "D": "Anh không có mục đích chống phá cách mạng Việt Nam."}, "answer": "B"}, {"id": 95, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 17, "question": "Vì sao thực dân Pháp không thực hiện âm mưu mở rộng chiến tranh ra cả nước ngay khi đánh chiếm Nam Bộ?", "options": {"A": "Pháp phải thươngg lượng với quân Nhật ngoài Bắc", "B": "phải khôi phục đất nước sau chiến tranh thế giới thứ hai.", "C": "phải thực hiện nghĩa vụ giải giáp quân Nhật tại Nam Bộ.", "D": "vấp phải tinh thần đoàn kết kháng chiến của nhân dân Nam Bộ."}, "answer": "D"}, {"id": 96, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 18, "question": "Khó khăn lớn nhất của Việt Nam sau ngày Cách mạng tháng Tám năm 1945 thành công là", "options": {"A": "giặc đói.", "B": "giặc dốt.", "C": "giặc ngoại xâm.", "D": "nội phản."}, "answer": "C"}, {"id": 97, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 19, "question": "Kẻ thù nguy hiểm nhất của dân tộc Việt Nam sau Cách mạng tháng Tám năm 1945 là", "options": {"A": "đế quốc Mĩ.", "B": "thực dân Anh.", "C": "phát xít Nhật.", "D": "thực dân Pháp."}, "answer": "D"}, {"id": 98, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 20, "question": "Chiến thắng quân sự nào của quân dân Việt Nam đã buộc thực dân Pháp phải chuyển sang thực hiện chính sách “dùng người Việt đánh người Việt, lấy chiến tranh nuôi chiến tranh”?", "options": {"A": "Chiến dịch Việt Bắc thu - đông năm 1947.", "B": "Cuộc chiến đấu ở Hà Nội cuối năm 1946.", "C": "Chiến dịch Biên giới thu - đông năm 1950.", "D": "Chiến dịch Tây Bắc đầu tháng 12/1953."}, "answer": "A"}, {"id": 99, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 21, "question": "Giữa năm 1949, thực dân Pháp triển khai Kế hoạch Rơve ở Việt Nam nhằm mục đích", "options": {"A": "tiêu diệt bộ đội chủ lực của ta ở đồng bằng Bắc Bộ và Tây Bắc.", "B": "bao vây cả trong lẫn ngoài đối với căn cứ địa Việt Bắc.", "C": "thu hút, giam chân và tiêu diệt bộ đội chủ lực của ta.", "D": "giành thắng lợi quân sự để xúc tiến thành lập chính phủ bù nhìn."}, "answer": "B"}, {"id": 100, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 22, "question": "Kế hoạch quân sự đầu tiên của thực dân Pháp có sự can thiệp của Mĩ trong cuộc chiến tranh xâm lược Việt Nam (1945- 1954) là", "options": {"A": "Kế hoạch Rơve.", "B": "Kế hoạch Bôlae.", "C": "Kế hoạch Đờ Lát đơ Tátxinhi.", "D": "Kế hoạch Nava."}, "answer": "A"}, {"id": 101, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 23, "question": "Thắng lợi nào của quân dân Việt Nam đã buộc Pháp phải chuyển từ chiến lược “đánh nhanh thắng nhanh” sang “đánh lâu dài”?", "options": {"A": "Chiến dịch Biên giới thu - đông năm 1950.", "B": "Chiến dịch Tây Bắc thu - đông năm 1952.", "C": "Chiến dịch Việt Bắc thu - đông năm 1947.", "D": "Chiến dịch Điện Biên Phủ năm 1954."}, "answer": "C"}, {"id": 102, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 24, "question": "Thuận lợi mới của cuộc kháng chiến chống Pháp của nhân dân Việt Nam sau chiến thắng Biên giới (1950) là", "options": {"A": "căn cứ địa Việt Bắc được bảo vệ.", "B": "tiêu hao được một bộ phận sinh lực địch.", "C": "quân đội ta giành được thế chủ động trên chiến trường chính Bắc Bộ.", "D": "được các nước xã hội chủ nghĩa công nhận và đặt quan hệ ngoại giao."}, "answer": "C"}, {"id": 103, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 25, "question": "Từ năm 1950, cuộc kháng chiến chống Pháp của nhân dân Việt Nam gặp phải khó khăn mới nào?", "options": {"A": "Pháp ngày càng lâm vào tình thế khó khăn, phải nhận viện trợ từ Mĩ.", "B": "Việt Nam chưa được một nước nào công nhận và đặt quan hệ ngoại giao.", "C": "Cuộc chiến tranh xâm lược Đông Dương của Pháp được quốc tế hóa.", "D": "Chính sách chia rẽ đoàn kết ba nước Đông Dương của thực dân Pháp."}, "answer": "C"}, {"id": 104, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 26, "question": "Trong cuộc kháng chiến chống thực dân Pháp (1945 - 1954) chiến dịch phản công quy mô lớn đầu tiên của bộ đội chủ lực Việt Nam là", "options": {"A": "Việt Bắc thu - đông năm 1947.", "B": "Biên giới thu - đông năm 1950.", "C": "Tây Bắc cuối năm 1953.", "D": "Điện Biên Phủ năm 1954."}, "answer": "A"}, {"id": 105, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 27, "question": "Cuộc chiến đấu của quân dân các đô thị Bắc Vĩ tuyến 16 ở Việt Nam đã phá tan âm mưu nào của thực dân Pháp?", "options": {"A": "Đánh úp cơ quan đầu não kháng chiến của ta.", "B": "Đánh nhanh thắng nhanh.", "C": "Mở rộng chiến tranh xâm lược ở Việt Nam.", "D": "Dùng người Việt trị người Việt."}, "answer": "A"}, {"id": 106, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 28, "question": "Chiến lược “đánh nhanh, thắng nhanh” của thực dân Pháp bước đầu bị thất bại sau", "options": {"A": "chiến dịch Điện Biên Phủ năm 1954.", "B": "chiến dịch Việt Bắc thu - đông năm 1947.", "C": "chiến dịch Biên giới thu - đông năm 1950.", "D": "cuộc chiến ở đô thị phía Bắc từ vĩ tuyến 16."}, "answer": "D"}, {"id": 107, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 29, "question": "Ý nghĩa của Cuộc Tiến công chiến lược Đông - Xuân 1953 - 1954 của ta là", "options": {"A": "Phá sản hoàn toàn kế hoạch Nava.", "B": "Pháp phải chuyển sang đánh lâu dài với ta", "C": "Làm phá sản bước đầu kế hoạch Nava.", "D": "Mĩ buộc phải can thiệp vào cuộc chiến tranh ở Đông Dương."}, "answer": "C"}, {"id": 108, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 30, "question": "Tháng 12/1953, thực dân Pháp chọn Điện Biên Phủ để xây dựng thành một tập đoàn cứ điểm mạnh nhất Đông Dương nhằm mục đích chủ yếu là", "options": {"A": "giành thắng lợi quân sự quyết định để kết thúc chiến tranh trong danh dự.", "B": "chấp nhận một cuộc quyết chiến chiến lược và sẵn sàng nghiền nát bộ đội chủ lực của ta.", "C": "xây dựng thành căn cứ lục quân và không quân thực hiện âm mưu xâm lược toàn Đông Dương.", "D": "giành lại thế chủ động chiến lược trên chiến trường chính ở Bắc Bộ."}, "answer": "A"}, {"id": 109, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 31, "question": "Đảng Lao động Việt Nam đề ra phương hướng chiến lược của quân dân ta trong Đông - Xuân 1953 - 1954 nhằm mục đích", "options": {"A": "phân tán lực lượng cơ động chiến lược của Pháp ở đồng bằng Bắc Bộ.", "B": "phá thế bao vây cả trong lẫn ngoài của địch đối với Việt Bắc.", "C": "bảo vệ cơ quan đầu não và bộ đội chủ lực của ta ở Việt Bắc.", "D": "tiêu diệt tập đoàn cứ điểm mạnh nhất của Pháp và Mĩ ở Đông Dương"}, "answer": "A"}, {"id": 110, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 32, "question": "Chiến dịch Biên giới thu - đông năm 1950 có gì khác so với chiến dịch Việt Bắc thu - đông năm 1947?", "options": {"A": "Là chiến dịch có quy mô lớn đầu tiên do ta chủ động mở.", "B": "Là chiến dịch có sự phối hợp giữa chiến trường chính và chiến trường khác.", "C": "Là chiến dịch phòng thủ có quy mô của quân đội ta.", "D": "Là chiến dịch đánh du kích có quy mô lớn của quân đội ta."}, "answer": "A"}, {"id": 111, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 33, "question": "Trong cuộc kháng chiến chống thực dân Pháp (1945-1954), những thắng lợi quân sự của quân dân Việt Nam đều có điểm chung nào sau đây?", "options": {"A": "Sử dụng bạo lực cách mạng của quần chúng.", "B": "Nhận viện trợ từ các nước xã hội chủ nghĩa.", "C": "Lực lượng chính trị giữ vai trò quyết định thắng lợi.", "D": "Phá sản bước đầu các kế hoạch quân sự của Pháp."}, "answer": "A"}, {"id": 112, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 34, "question": "Các chiến dịch của bộ đội chủ lực Việt Nam trong cuộc kháng chiến chống thực dân Pháp xâm lược (1946 - 1954) đều", "options": {"A": "kết hợp đánh du kích, phục kích với công kiên.", "B": "nhằm giữ vững quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.", "C": "có bước phát triển về hướng tiến công chủ yếu.", "D": "từng bước làm phá sản kế hoạch đánh nhanh thắng nhanh của thực dân Pháp."}, "answer": "C"}, {"id": 113, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 35, "question": "Cuộc Tiến công chiến lược Đông - Xuân 1953 - 1954 và chiến dịch Điện Biên Phủ năm 1954 ở Việt Nam có điểm chung nào?", "options": {"A": "Tiến công vào những nơi mà đối phương mạnh nhất.", "B": "Tiến công vào những hướng quan trọng về chiến lược mà địch yếu.", "C": "Trong bối cảnh thế giới diễn ra cuộc Chiến tranh lạnh.", "D": "Diễn ra trong bối cảnh xu thế hoà hoãn Đông – Tây xuất hiện."}, "answer": "C"}, {"id": 114, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 36, "question": "Điểm khác về phương châm tác chiến của quân đội nhân dân Việt Nam khi mở chiến dịch Điện Biên Phủ so với cuộc Tiến công chiến lược Đông – Xuân 1953 – 1954 là", "options": {"A": "đánh vào nơi tập trung binh lực lớn nhất của Pháp.", "B": "tiến công vào nơi Pháp sơ hở, buộc chúng phải phân tán.", "C": "tiến công thần tốc vào nơi tập trung binh lực lớn nhất của Pháp.", "D": "tiến công thần tốc, táo bạo, bất ngờ, chiến thắng."}, "answer": "A"}, {"id": 115, "lesson": "BÀI 7: KHÁNG CHIẾN CHỐNG PHÁP", "lesson_idx": 3, "num": 37, "question": "Các chiến dịch của bộ đội chủ lực Việt Nam trong cuộc kháng chiến chống thực dân Pháp (1946-1954) đều", "options": {"A": "Kết hợp đánh du kích, phục kích với đánh công kiên", "B": "nhằm giữ vững quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.", "C": "làm phá sản các chiến lược chiến tranh của Pháp.", "D": "từng bước làm phá sản kế hoạch đánh nhanh thắng nhanh của thực dân Pháp."}, "answer": "C"}, {"id": 116, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 1, "question": "Ngay sau khi Hiệp định Giơnevơ năm 1954 về Đông Dương được ký kết, đế quốc Mỹ thực hiện âm mưu biến miền Nam Việt Nam thành", "options": {"A": "căn cứ quân sự duy nhất.", "B": "thuộc địa kiểu cũ.", "C": "đồng minh duy nhất.", "D": "thuộc địa kiểu mới."}, "answer": "D"}, {"id": 117, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 2, "question": "Từ năm 1961 đến năm 1965, Mĩ thực hiện chiến lược chiến tranh nào ở miền Nam Việt Nam?", "options": {"A": "“Chiến tranh đặc biệt”.", "B": "“Đông Dương hóa chiến tranh”.", "C": "“Chiến tranh cục bộ”.", "D": "“Việt Nam hóa chiến tranh”."}, "answer": "A"}, {"id": 118, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 3, "question": "Sự kiện nào sau đây trong giai đoạn 1954 - 1960 đánh dấu bước phát triển nhảy vọt của cách mạng miền Nam?", "options": {"A": "Phong trào chống phá bình định.", "B": "Phong trào Đồng khởi.", "C": "Phong trào phá ấp chiến lược.", "D": "Phong trào “Ba sẵn sàng\"."}, "answer": "B"}, {"id": 119, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 4, "question": "Chiến thắng nào của quân dân miền Nam đã buộc Mỹ phải tuyên bố “phi Mỹ hóa” cuộc chiến tranh xâm lược ở Việt Nam?", "options": {"A": "Cuộc Tiến công chiến lược năm 1972.", "B": "Chiến thắng Vạn Tường năm 1965.", "C": "Cuộc Tổng tiến công và nổi dậy năm 1968.", "D": "Chiến thắng Ấp Bắc năm 1963."}, "answer": "C"}, {"id": 120, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 5, "question": "Sau thất bại của chiến lược Chiến tranh cục bộ (1965 – 1968) ở miền Nam Việt Nam, Mỹ chuyển sang áp dụng chiến lược chiến tranh", "options": {"A": "Chiến tranh đặc biệt.", "B": "Việt Nam hoá chiến tranh.", "C": "Chiến tranh đơn phương.", "D": "Chiến tranh đặc biệt tăng cường."}, "answer": "B"}, {"id": 121, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 6, "question": "Thắng lợi của chiến dịch nào sau đây ghi nhận cuộc kháng chiến chống Mỹ, cứu nước của nhân dân Việt Nam đã kết thúc thắng lợi?", "options": {"A": "Chiến dịch Huế - Đà Nẵng.", "B": "Chiến dịch Đường 14 – Phước Long.", "C": "Chiến dịch Hồ Chí Minh.", "D": "Chiến dịch Tây Nguyên."}, "answer": "C"}, {"id": 122, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 7, "question": "Mục đích của Mĩ - Diệm khi xây dựng “ấp chiến lược” ở miền Nam Việt Nam trong những năm 1961-1965 là để", "options": {"A": "bình định miền Nam.", "B": "phát triển kinh tế miền Nam.", "C": "tịch thu ruộng đất của nông dân.", "D": "thay đổi bộ mặt nông thôn miền Nam."}, "answer": "A"}, {"id": 123, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 8, "question": "Nội dung nào không phải là ý nghĩa của phong trào Đồng khởi (1959-1960) ở miền Nam Việt Nam?", "options": {"A": "Đưa cách mạng miền Nam có bước phát triển nhảy vọt.", "B": "Giáng một đòn nặng nề vào chính sách thực dân mới của Mĩ.", "C": "Buộc Mĩ tuyên bố “Mĩ hóa” trở lại chiến tranh xâm lược.", "D": "Làm lung lay tận gốc chính quyền tay sai Ngô Đình Diệm."}, "answer": "C"}, {"id": 124, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 9, "question": "Chiến thắng nào của quân dân miền Nam đã chứng tỏ ta có thể đánh thắng chiến lược “Chiến tranh đặc biệt” (1961 - 1965) của Mĩ?", "options": {"A": "Chiến thắng Bình Giã (Bà Rịa).", "B": "Chiến thắng Ba Gia (Quảng Ngãi).", "C": "Chiến thắng Đồng Xoài (Biên Hòa).", "D": "Chiến thắng Ấp Bắc (Mĩ Tho)."}, "answer": "D"}, {"id": 125, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 10, "question": "Chiến thắng nào của quân dân miền Nam đã làm phá sản về cơ bản chiến lược “Chiến tranh đặc biệt” của Mĩ?", "options": {"A": "Chiến thắng Ấp Bắc.", "B": "Chiến thắng Bình Giã.", "C": "Chiến thắng Đồng Xoài.", "D": "Chiến thắng Ba Gia."}, "answer": "B"}, {"id": 126, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 11, "question": "Phong trào “Đồng khởi” (1959 - 1960) ở miền Nam Việt Nam có ý nghĩa nào sau đây?", "options": {"A": "Giáng một đòn nặng nề vào chính sách thực dân mới của Mĩ ở miền Nam.", "B": "Tiếp tục giữ vững và phát huy thế chủ động tiến công của cách mạng miền Nam.", "C": "Bắt đầu chuyển cuộc kháng chiến chống Mĩ sang giai đoạn “vừa đánh vừa đàm”.", "D": "Buộc Mĩ phải tuyên bố “Mĩ hóa” trở lại chiến tranh xâm lược Việt Nam."}, "answer": "A"}, {"id": 127, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 12, "question": "Phong trào “Đồng khởi” (1959 - 1960) ở miền Nam Việt Nam có ý nghĩa nào sau đây?", "options": {"A": "Bắt đầu chuyển cuộc kháng chiến chống Mĩ sang giai đoạn “vừa đánh vừa đàm”.", "B": "Buộc Mĩ phải tuyên bố “Mĩ hóa” trở lại chiến tranh xâm lược Việt Nam.", "C": "Chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.", "D": "Tiếp tục giữ vững và phát huy thế chủ động tiến công của cách mạng miền Nam."}, "answer": "C"}, {"id": 128, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 13, "question": "Thắng lợi nào đã chuyển cuộc kháng chiến chống Mĩ, cứu nước của nhân dân Việt Nam (1954-1975) từ thế giữ gìn lực lượng sang thế tiến công?", "options": {"A": "Cuộc Tiến công chiến lược năm 1972.", "B": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968.", "C": "Phong trào Đồng khởi (1960).", "D": "Cuộc chiến đấu chống “Chiến tranh đặc biệt” (1961 - 1965)."}, "answer": "C"}, {"id": 129, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 14, "question": "Mĩ và chính quyền Sài Gòn xây dựng Ấp chiến lược ở miền Nam (1961 - 1965) nhằm", "options": {"A": "làm công cụ của Chiến tranh đặc biệt.", "B": "tách dân ra khỏi cách mạng.", "C": "thực hiện chủ trương hòa bình trung lập.", "D": "hỗ trợ cho quân đội Sài Gòn."}, "answer": "B"}, {"id": 130, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 15, "question": "Sau Hiệp định Giơnevơ về Đông Dương, thế lực cản trở nền độc lập và thống nhất của nước Việt Nam là", "options": {"A": "thực dân Pháp và tay sai.", "B": "thực dân Pháp và đế quốc Mĩ.", "C": "thực dân Pháp và chính quyền Sài Gòn.", "D": "đế quốc Mĩ và chính quyền Sài Gòn."}, "answer": "D"}, {"id": 131, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 16, "question": "Sự kiện nào sau đây đánh dấu bước phát triển nhảy vọt của cách mạng miền Nam (1954 - 1975)?", "options": {"A": "Phong trào Đồng khởi.", "B": "Chiến thắng Ấp Bắc.", "C": "Chiến thắng Bình Giã.", "D": "Chiến thắng Vạn Tường."}, "answer": "A"}, {"id": 132, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 17, "question": "Thắng lợi nào của quân dân Việt Nam từ năm 1954 đến năm 1975 buộc Mĩ phải rút hết quân đội về nước?", "options": {"A": "Hiệp định Pari 1973.", "B": "Tiến công chiến lược năm 1972.", "C": "Tổng tiến công và nổi dậy Tết Mậu Thân 1968.", "D": "Điện Biên Phủ trên không năm 1972."}, "answer": "A"}, {"id": 133, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 18, "question": "Việc Mĩ tuyên bố \"Mĩ hóa\" trở lại chiến tranh xâm lược Việt Nam năm 1972 đánh dấu sự thất bại của chiến lược chiến tranh nào?", "options": {"A": "\"Chiến tranh đặc biệt\".", "B": "\"Đông Dương hóa chiến tranh\".", "C": "\"Chiến tranh cục bộ\".", "D": "\"Việt Nam hóa chiến tranh\"."}, "answer": "D"}, {"id": 134, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 19, "question": "Thắng lợi nào của quân dân miền Bắc trong thời kỳ 1954-1975 được ví như trận “Điện Biên Phủ trên không”?", "options": {"A": "Thắng lợi chiến đấu chống chiến tranh phá hoại lần thứ hai của Mĩ.", "B": "Thắng lợi chiến đấu chống chiến tranh phá hoại lần thứ nhất của Mĩ.", "C": "Buộc Mĩ phải tuyên bố ngừng ném bom miền Bắc từ vĩ tuyến 20 trở ra.", "D": "Đánh thắng cuộc tập kích chiến lược đường không của Mĩ cuối năm 1972."}, "answer": "D"}, {"id": 135, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 20, "question": "Nội dung nào dưới đây chứng tỏ cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 của quân dân miền Nam Việt Nam đã mở ra bước ngoặt của cuộc kháng chiến chống Mĩ, cứu nước?", "options": {"A": "Làm lung lay ý chí xâm lược của quân Mĩ.", "B": "Làm phá sản hoàn toàn chiến lược toàn cầu của Mĩ.", "C": "Buộc Mĩ phải tuyên bố “Mĩ hóa” trở lại chiến tranh xâm lược.", "D": "Buộc Mĩ phải rút quân khỏi miền Nam Việt Nam."}, "answer": "A"}, {"id": 136, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 21, "question": "Thắng lợi nào của quân dân Việt Nam buộc Mĩ phải bắt đầu ngồi vào bàn đàm phán ở Pari để bàn về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam?", "options": {"A": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968.", "B": "Trận “Điện Biên Phủ trên không” cuối năm 1972", "C": "Chiến dịch Tây Nguyên (24/3/1975).", "D": "Chiến dịch Hồ Chí Minh (30/4/1975)."}, "answer": "A"}, {"id": 137, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 22, "question": "Chiến dịch Tây Nguyên (1975) thắng lợi có ý nghĩa như thế nào với cách mạng miền Nam Việt Nam?", "options": {"A": "Là nguồn cổ vũ mạnh mẽ để ta tiến lên giải phóng hoàn toàn.", "B": "Điều kiện để Bộ chính trị quyết định giải phóng trong năm 1976.", "C": "Đánh dấu sự thất bại hoàn toàn của chính quyền Sài Gòn.", "D": "Đánh dấu chuyển sang giai đoạn tiến công chiến lược."}, "answer": "D"}, {"id": 138, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 23, "question": "Chiến dịch Tây Nguyên (1975) thắng lợi đã chuyển cuộc kháng chiến chống Mĩ, cứu nước của nhân dân Việt Nam sang giai đoạn", "options": {"A": "chỉ đấu tranh trên ngoại giao.", "B": "tổng tiến công chiến lược.", "C": "từ tự phát sang tự giác.", "D": "chỉ đấu tranh trên chính trị."}, "answer": "B"}, {"id": 139, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 24, "question": "Chiến thắng nào đã tác động đến quyết định giải phóng miền Nam trong năm 1975 của Bộ Chính trị Trung ương Đảng (từ 18/12/1974 đến 9/1/1975)?", "options": {"A": "Chiến thắng Buôn Ma Thuột.", "B": "Chiến thắng Tây Nguyên.", "C": "Chiến thắng Đường 14 - Phước Long.", "D": "Chiến thắng Quảng Trị."}, "answer": "C"}, {"id": 140, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 25, "question": "Tính chất bao trùm trong đường lối lãnh đạo của Đảng ta qua cuộc kháng chiến chống Pháp (1945 -1954) và chống Mĩ (1954 -1975)?", "options": {"A": "Tính nhân dân.", "B": "Tính dân chủ.", "C": "Tính quốc tế.", "D": "Tính dân chủ mới."}, "answer": "A"}, {"id": 141, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 26, "question": "Một trong những nét độc đáo về nghệ thuật chỉ đạo quân sự của Đảng Lao động Việt Nam trong cuộc kháng chiến chống Mĩ cứu nước (1954 - 1975) là", "options": {"A": "kết hợp tiến công quân sự với nổi dậy của lực lượng vũ trang.", "B": "bám sát tình hình địch, chủ động, linh hoạt.", "C": "tổng công kích, tạo thời cơ để tổng khởi nghĩa thắng lợi.", "D": "kết hợp khởi nghĩa với chiến tranh cách mạng."}, "answer": "B"}, {"id": 142, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 27, "question": "Điểm chung về nghệ thuật chỉ đạo chiến tranh cách mạng của Đảng ta trong các cuộc kháng chiến chống Pháp (1946 - 1954) và chống Mĩ (1954 -1975) là", "options": {"A": "kết hợp khởi nghĩa từng phần với chiến tranh cách mạng.", "B": "kết hợp đấu tranh trên ba mặt trận quân sự, chính trị và ngoại giao.", "C": "giành thắng lợi từng bước đi đến giành thắng lợi hoàn toàn.", "D": "kết hợp tiến công của bộ đội chủ lực và nổi dậy của nhân dân."}, "answer": "C"}, {"id": 143, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 28, "question": "Tư tưởng chủ đạo của phương thức tiến hành chiến tranh nhân dân, toàn dân, toàn diện của Đảng ta trong 30 năm chiến tranh cách mạng (1945 - 1975) là", "options": {"A": "chọn hướng tiến công, xác định phương thức tác chiến phù hợp.", "B": "kết hợp hiệu quả giữa chiến tranh chính quy và chiến tranh du kích.", "C": "tiến công, nắm vững và phát huy quyền chủ động chiến lược.", "D": "bám sát tình hình địch, tạo thời cơ để giành thắng lợi quyết định."}, "answer": "C"}, {"id": 144, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 29, "question": "Nội dung nào sau đây phản ánh đúng tư tưởng chỉ đạo xuyên suốt của Đảng Lao động Việt Nam trong Hội nghị Ban Chấp hành Trung ương lần thứ 15 (1-1959) và lần thứ 21 (7-1973)?", "options": {"A": "Con đường giải phóng miền Nam là tiến công bằng bạo lực cách mạng.", "B": "Xây dựng đội quân chính trị làm yếu tố quyết định thắng lợi cuối cùng.", "C": "Chuyển hướng chiến lược từ đấu tranh chính trị sang đấu tranh vũ trang.", "D": "Kết hợp đấu tranh trên ba mặt trận: quân sự, chính trị và ngoại giao."}, "answer": "A"}, {"id": 145, "lesson": "BÀI 8. KHÁNG CHIẾN CHỐNG MĨ", "lesson_idx": 4, "num": 30, "question": "Cách mạng Việt Nam giai đoạn 1965-1968 có điểm khác biệt nào sau đây so với giai đoạn 1954-1960?", "options": {"A": "Chịu sự tác động từ mối quan hệ phức tạp, khó lường của các nước lớn.", "B": "Chịu sự chi phối của chiến lược toàn cầu và cuộc Chiến tranh lạnh kéo dài.", "C": "Hậu phương lớn cũng là tiền tuyến trực tiếp chống kẻ thù leo thang xâm lược.", "D": "Phong trào đấu tranh chuyển sang thực hiện đường lối chiến tranh cách mạng."}, "answer": "C"}]};
+    const LESSONS = RAW_DATA.lessons;
+    const ALL_QUESTIONS = RAW_DATA.questions;
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'ls12_review_state_v1';
+
+    // Persistent progress
+    let progress = {
+      mastered: {},   // q.id -> true
+      wrong: {},      // q.id -> true
+      saved: {},      // q.id -> true
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        progress = {
+          mastered: parsed.mastered || {},
+          wrong: parsed.wrong || {},
+          saved: parsed.saved || {},
+        };
+      }
+    } catch (e) {}
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    // App state
+    let selectedLessons = new Set(LESSONS.map((_, i) => i));
+    let examSize = 40;
+    let quiz = {
+      mode: 'practice', // 'practice' | 'exam'
+      items: [],        // [{ q, opts: [{key, text}], correctIdx }]
+      idx: 0,
+      answers: {},      // itemIndex -> chosenOptIndex
+      submitted: false,
+      timerSec: 0,
+      timerRef: null,
+      title: 'Luyện tập',
+    };
+
+    let modalCallback = null;
+
+    // Helpers
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function openConfirm(title, msg, okLabel, onOk) {
+      $('modalTitle').textContent = title;
+      $('modalMsg').textContent = msg;
+      $('modalOk').textContent = okLabel || 'Đồng ý';
+      modalCallback = onOk;
+      $('confirmModal').classList.remove('hidden');
+      $('confirmModal').classList.add('flex');
+    }
+
+    function closeConfirm() {
+      $('confirmModal').classList.add('hidden');
+      $('confirmModal').classList.remove('flex');
+      modalCallback = null;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function switchView(name) {
+      ['viewHome', 'viewQuiz', 'viewResult', 'viewBank'].forEach(id => $(id).classList.add('hidden'));
+      $('navHome').className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm text-slate-600 hover:text-slate-900';
+      $('navBank').className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm text-slate-600 hover:text-slate-900';
+
+      if (name === 'home') {
+        stopTimer();
+        $('viewHome').classList.remove('hidden');
+        $('navHome').className = 'rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 shadow-sm transition sm:text-sm';
+        renderHome();
+      } else if (name === 'quiz') {
+        $('viewQuiz').classList.remove('hidden');
+        renderQuiz();
+      } else if (name === 'result') {
+        stopTimer();
+        $('viewResult').classList.remove('hidden');
+        renderResult();
+      } else if (name === 'bank') {
+        stopTimer();
+        $('viewBank').classList.remove('hidden');
+        $('navBank').className = 'rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 shadow-sm transition sm:text-sm';
+        renderBank();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+      if (quiz.timerRef) {
+        clearInterval(quiz.timerRef);
+        quiz.timerRef = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    // ==================== HOME ====================
+    function renderHome() {
+      const masteredCount = Object.keys(progress.mastered).length;
+      const wrongCount = Object.keys(progress.wrong).length;
+      const savedCount = Object.keys(progress.saved).length;
+      const total = ALL_QUESTIONS.length;
+      const pct = total ? Math.round((masteredCount / total) * 100) : 0;
+
+      $('statMastered').textContent = masteredCount;
+      $('statWrong').textContent = wrongCount;
+      $('statSaved').textContent = savedCount;
+      $('btnWrongCount').textContent = wrongCount;
+      $('btnSavedCount').textContent = savedCount;
+      $('statProgressLabel').textContent = `${masteredCount} / ${total} câu (${pct}%)`;
+      $('statProgressBar').style.width = `${pct}%`;
+
+      // Exam size buttons
+      document.querySelectorAll('.exam-size-btn').forEach(btn => {
+        const sz = Number(btn.dataset.size);
+        const active = sz === examSize;
+        btn.className = active
+          ? 'exam-size-btn rounded-lg border border-indigo-600 bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white'
+          : 'exam-size-btn rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100';
+      });
+
+      // Lessons grid
+      let selectedTotal = 0;
+      const html = LESSONS.map((title, idx) => {
+        const qs = ALL_QUESTIONS.filter(q => q.lesson_idx === idx);
+        const m = qs.filter(q => progress.mastered[q.id]).length;
+        const w = qs.filter(q => progress.wrong[q.id]).length;
+        const lp = qs.length ? Math.round((m / qs.length) * 100) : 0;
+        const isSel = selectedLessons.has(idx);
+        if (isSel) selectedTotal += qs.length;
+
+        return `
+          <button data-lesson="${idx}" class="lesson-card flex flex-col justify-between rounded-xl border p-4 text-left transition ${isSel ? 'border-indigo-500 bg-indigo-50/50 ring-1 ring-indigo-500/30' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(title)}</div>
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${isSel ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white'}">
+                ${isSel ? '<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </span>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>${qs.length} câu</span>
+              <span class="flex items-center gap-2">
+                <span class="font-semibold text-emerald-700">${m} đúng</span>
+                ${w > 0 ? `<span class="font-semibold text-rose-600">${w} sai</span>` : ''}
+              </span>
+            </div>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70">
+              <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${lp}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      $('lessonList').innerHTML = html;
+      $('selectedCountText').textContent = selectedTotal;
+
+      document.querySelectorAll('.lesson-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.lesson);
+          if (selectedLessons.has(i)) {
+            if (selectedLessons.size === 1) {
+              showToast('Cần chọn ít nhất 1 bài ôn tập.');
+              return;
+            }
+            selectedLessons.delete(i);
+          } else {
+            selectedLessons.add(i);
+          }
+          renderHome();
+        });
+      });
+    }
+
+    // ==================== BUILD QUIZ ====================
+    function startQuiz(questions, mode, title) {
+      if (!questions.length) {
+        showToast('Không có câu hỏi nào để bắt đầu.');
+        return;
+      }
+      const doShuffleQ = $('chkShuffleQ').checked || mode === 'exam';
+      const doShuffleOpt = $('chkShuffleOpt').checked;
+
+      let pool = doShuffleQ ? shuffle(questions) : questions.slice();
+      if (mode === 'exam' && examSize > 0 && pool.length > examSize) {
+        pool = pool.slice(0, examSize);
+      }
+
+      const items = pool.map(q => {
+        let opts = LETTERS.map(l => ({ origKey: l, text: q.options[l] }));
+        if (doShuffleOpt) opts = shuffle(opts);
+        const correctIdx = opts.findIndex(o => o.origKey === q.answer);
+        return { q, opts, correctIdx };
+      });
+
+      stopTimer();
+      quiz = {
+        mode,
+        items,
+        idx: 0,
+        answers: {},
+        submitted: false,
+        timerSec: mode === 'exam' ? Math.max(5, Math.ceil(items.length * 0.75)) * 60 : 0,
+        timerRef: null,
+        title: title || (mode === 'exam' ? 'Thi thử' : 'Luyện tập'),
+      };
+
+      if (mode === 'exam') {
+        $('quizTimerBox').classList.remove('hidden');
+        $('quizTimerBox').classList.add('flex');
+        $('quizTimer').textContent = formatTime(quiz.timerSec);
+        quiz.timerRef = setInterval(() => {
+          quiz.timerSec--;
+          $('quizTimer').textContent = formatTime(Math.max(0, quiz.timerSec));
+          if (quiz.timerSec <= 0) {
+            stopTimer();
+            showToast('Hết giờ làm bài! Hệ thống tự động nộp.');
+            submitQuiz();
+          }
+        }, 1000);
+      } else {
+        $('quizTimerBox').classList.add('hidden');
+        $('quizTimerBox').classList.remove('flex');
+      }
+
+      switchView('quiz');
+    }
+
+    // ==================== RENDER QUIZ ====================
+    function renderQuiz() {
+      const item = quiz.items[quiz.idx];
+      if (!item) return;
+      const total = quiz.items.length;
+      const answeredCount = Object.keys(quiz.answers).length;
+      const chosen = quiz.answers[quiz.idx];
+      const showFeedback = (quiz.mode === 'practice' && chosen !== undefined) || quiz.submitted;
+
+      $('quizModeBadge').textContent = quiz.title;
+      $('quizCounter').textContent = `Câu ${quiz.idx + 1} / ${total}`;
+      $('quizProgressBar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      $('qLessonTag').textContent = `${item.q.lesson} • Câu ${item.q.num}`;
+      $('qText').textContent = item.q.question;
+
+      // Bookmark state
+      const isSaved = !!progress.saved[item.q.id];
+      $('bookmarkText').textContent = isSaved ? 'Đã lưu' : 'Lưu';
+      $('bookmarkIcon').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+      $('btnBookmark').className = isSaved
+        ? 'inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 transition'
+        : 'inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-amber-50 hover:text-amber-700';
+
+      // Options
+      const optsHtml = item.opts.map((o, oi) => {
+        const letter = LETTERS[oi];
+        let cls = 'border-slate-200 bg-white text-slate-800';
+        let badgeCls = 'bg-slate-100 text-slate-700';
+
+        if (showFeedback) {
+          if (oi === item.correctIdx) {
+            cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            badgeCls = 'bg-emerald-600 text-white';
+          } else if (oi === chosen && chosen !== item.correctIdx) {
+            cls = 'border-rose-500 bg-rose-50 text-rose-950';
+            badgeCls = 'bg-rose-600 text-white';
+          } else {
+            cls = 'border-slate-200 bg-slate-50/70 text-slate-500';
+            badgeCls = 'bg-slate-200 text-slate-500';
+          }
+        } else if (oi === chosen) {
+          cls = 'border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold ring-1 ring-indigo-500/30';
+          badgeCls = 'bg-indigo-600 text-white';
+        }
+
+        const disabled = (quiz.mode === 'practice' && chosen !== undefined) || quiz.submitted;
+
+        return `
+          <button data-opt="${oi}" ${disabled ? 'disabled' : ''} class="opt-btn flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-sm leading-relaxed sm:text-[15px] ${cls}">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${badgeCls}">${letter}</span>
+            <span class="pt-0.5">${escapeHtml(o.text)}</span>
+          </button>
+        `;
+      }).join('');
+
+      $('optionsContainer').innerHTML = optsHtml;
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectOption(Number(btn.dataset.opt)));
+      });
+
+      // Feedback banner
+      const fb = $('qFeedback');
+      if (showFeedback) {
+        fb.classList.remove('hidden');
+        if (chosen === item.correctIdx) {
+          fb.className = 'mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-semibold text-emerald-800';
+          fb.textContent = `Chính xác! Đáp án đúng là ${LETTERS[item.correctIdx]}.`;
+        } else if (chosen === undefined) {
+          fb.className = 'mt-5 rounded-xl border border-slate-200 bg-slate-100 p-3.5 text-sm font-semibold text-slate-700';
+          fb.textContent = `Bạn chưa chọn đáp án. Đáp án đúng là ${LETTERS[item.correctIdx]}.`;
+        } else {
+          fb.className = 'mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm font-semibold text-rose-800';
+          fb.textContent = `Chưa chính xác. Đáp án đúng là ${LETTERS[item.correctIdx]}.`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Prev/Next buttons
+      $('btnPrevQ').disabled = quiz.idx === 0;
+      $('btnNextQ').disabled = quiz.idx === total - 1;
+
+      // Palette
+      $('paletteAnsweredText').textContent = `${answeredCount} / ${total}`;
+      $('paletteGrid').innerHTML = quiz.items.map((it, i) => {
+        const ans = quiz.answers[i];
+        const saved = !!progress.saved[it.q.id];
+        let pCls = 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (quiz.mode === 'practice' || quiz.submitted) {
+            pCls = ans === it.correctIdx
+              ? 'border-emerald-500 bg-emerald-500 text-white'
+              : 'border-rose-500 bg-rose-500 text-white';
+          } else {
+            pCls = 'border-brand-600 bg-brand-600 text-white';
+          }
+        }
+        if (i === quiz.idx) pCls += ' ring-2 ring-offset-1 ring-slate-900';
+        else if (saved && ans === undefined) pCls = 'border-amber-400 bg-amber-100 text-amber-900';
+
+        return `<button data-goto="${i}" class="palette-btn relative flex h-8 items-center justify-center rounded-lg border text-xs font-bold transition ${pCls}">${i + 1}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quiz.idx = Number(btn.dataset.goto);
+          renderQuiz();
+        });
+      });
+    }
+
+    function selectOption(optIdx) {
+      if (quiz.submitted) return;
+      if (quiz.mode === 'practice' && quiz.answers[quiz.idx] !== undefined) return;
+      quiz.answers[quiz.idx] = optIdx;
+
+      if (quiz.mode === 'practice') {
+        const item = quiz.items[quiz.idx];
+        if (optIdx === item.correctIdx) {
+          progress.mastered[item.q.id] = true;
+          delete progress.wrong[item.q.id];
+        } else {
+          progress.wrong[item.q.id] = true;
+        }
+        saveProgress();
+      }
+      renderQuiz();
+    }
+
+    function submitQuiz() {
+      stopTimer();
+      quiz.submitted = true;
+      quiz.items.forEach((item, i) => {
+        const ans = quiz.answers[i];
+        if (ans === undefined) return;
+        if (ans === item.correctIdx) {
+          progress.mastered[item.q.id] = true;
+          delete progress.wrong[item.q.id];
+        } else {
+          progress.wrong[item.q.id] = true;
+        }
+      });
+      saveProgress();
+      switchView('result');
+    }
+
+    // ==================== RESULT ====================
+    function renderResult() {
+      const total = quiz.items.length;
+      let correct = 0, wrong = 0, skipped = 0;
+      const byLesson = {};
+
+      quiz.items.forEach((item, i) => {
+        const li = item.q.lesson_idx;
+        if (!byLesson[li]) byLesson[li] = { title: item.q.lesson, total: 0, correct: 0 };
+        byLesson[li].total++;
+
+        const ans = quiz.answers[i];
+        if (ans === undefined) skipped++;
+        else if (ans === item.correctIdx) {
+          correct++;
+          byLesson[li].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score10 = total ? ((correct / total) * 10).toFixed(1) : '0.0';
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      $('resScoreBadge').textContent = score10;
+      $('resSubtitle').textContent = `Bạn trả lời đúng ${correct}/${total} câu (${pct}%) — Chế độ: ${quiz.title}`;
+      $('resCorrect').textContent = correct;
+      $('resWrong').textContent = wrong;
+      $('resSkipped').textContent = skipped;
+
+      $('btnResultReviewWrong').classList.toggle('hidden', wrong === 0);
+
+      $('resLessonBreakdown').innerHTML = Object.values(byLesson).map(b => {
+        const bp = b.total ? Math.round((b.correct / b.total) * 100) : 0;
+        return `
+          <div class="rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5">
+            <div class="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>${escapeHtml(b.title)}</span>
+              <span>${b.correct}/${b.total} (${bp}%)</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div class="h-full rounded-full ${bp >= 80 ? 'bg-emerald-500' : bp >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${bp}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('resultDetailList').classList.add('hidden');
+      $('resultDetailList').innerHTML = quiz.items.map((item, i) => {
+        const ans = quiz.answers[i];
+        const isCorrect = ans === item.correctIdx;
+        const badge = ans === undefined
+          ? '<span class="rounded-md bg-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-700">Bỏ trống</span>'
+          : isCorrect
+            ? '<span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">Đúng</span>'
+            : '<span class="rounded-md bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">Sai</span>';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-500">Câu ${i + 1} • ${escapeHtml(item.q.lesson)}</span>
+              ${badge}
+            </div>
+            <div class="text-sm font-bold text-slate-900">${escapeHtml(item.q.question)}</div>
+            <div class="mt-2.5 space-y-1 text-xs sm:text-sm">
+              ${item.opts.map((o, oi) => {
+                let c = 'text-slate-600';
+                if (oi === item.correctIdx) c = 'font-bold text-emerald-700';
+                else if (oi === ans && !isCorrect) c = 'font-semibold text-rose-600 line-through';
+                return `<div class="${c}">${LETTERS[oi]}. ${escapeHtml(o.text)}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== BANK ====================
+    function initBankFilter() {
+      const sel = $('bankLessonFilter');
+      LESSONS.forEach((title, idx) => {
+        const cnt = ALL_QUESTIONS.filter(q => q.lesson_idx === idx).length;
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${title} (${cnt} câu)`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderBank() {
+      const query = $('bankSearch').value.trim().toLowerCase();
+      const filterIdx = $('bankLessonFilter').value;
+      const showAns = $('chkBankShowAnswer').checked;
+
+      const filtered = ALL_QUESTIONS.filter(q => {
+        if (filterIdx !== 'all' && String(q.lesson_idx) !== filterIdx) return false;
+        if (!query) return true;
+        const blob = (q.question + ' ' + Object.values(q.options).join(' ') + ' ' + q.lesson).toLowerCase();
+        return blob.includes(query);
+      });
+
+      $('bankCount').textContent = `Hiển thị ${filtered.length} / ${ALL_QUESTIONS.length} câu hỏi`;
+
+      if (!filtered.length) {
+        $('bankList').innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Không tìm thấy câu hỏi phù hợp.</div>';
+        return;
+      }
+
+      $('bankList').innerHTML = filtered.map(q => {
+        const isSaved = !!progress.saved[q.id];
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">${escapeHtml(q.lesson)} • Câu ${q.num}</span>
+              <button data-save-bank="${q.id}" class="bank-save-btn rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${isSaved ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                ${isSaved ? '★ Đã lưu' : '☆ Lưu'}
+              </button>
+            </div>
+            <div class="text-sm font-bold leading-relaxed text-slate-900 sm:text-[15px]">${escapeHtml(q.question)}</div>
+            <div class="mt-3 grid gap-1.5 sm:grid-cols-2">
+              ${LETTERS.map(l => {
+                const isAns = showAns && q.answer === l;
+                return `<div class="rounded-lg px-2.5 py-1.5 text-xs leading-relaxed sm:text-sm ${isAns ? 'bg-emerald-50 font-semibold text-emerald-800 ring-1 ring-emerald-200' : 'bg-slate-50 text-slate-700'}"><span class="font-bold">${l}.</span> ${escapeHtml(q.options[l])}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.bank-save-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveBank;
+          if (progress.saved[id]) delete progress.saved[id];
+          else progress.saved[id] = true;
+          saveProgress();
+          renderBank();
+        });
+      });
+    }
+
+    // ==================== EVENTS ====================
+    $('btnLogoHome').addEventListener('click', () => switchView('home'));
+    $('navHome').addEventListener('click', () => switchView('home'));
+    $('navBank').addEventListener('click', () => switchView('bank'));
+
+    document.querySelectorAll('.exam-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        examSize = Number(btn.dataset.size);
+        renderHome();
+      });
+    });
+
+    $('btnSelectAllLessons').addEventListener('click', () => {
+      selectedLessons = new Set(LESSONS.map((_, i) => i));
+      renderHome();
+    });
+
+    $('btnStartPractice').addEventListener('click', () => {
+      const pool = ALL_QUESTIONS.filter(q => selectedLessons.has(q.lesson_idx));
+      startQuiz(pool, 'practice', 'Luyện tập theo bài');
+    });
+
+    $('btnStartExam').addEventListener('click', () => {
+      const pool = ALL_QUESTIONS.filter(q => selectedLessons.has(q.lesson_idx));
+      startQuiz(pool, 'exam', 'Thi thử bấm giờ');
+    });
+
+    $('btnReviewWrong').addEventListener('click', () => {
+      const pool = ALL_QUESTIONS.filter(q => progress.wrong[q.id]);
+      if (!pool.length) return showToast('Bạn chưa có câu làm sai nào!');
+      startQuiz(pool, 'practice', 'Ôn câu làm sai');
+    });
+
+    $('btnReviewSaved').addEventListener('click', () => {
+      const pool = ALL_QUESTIONS.filter(q => progress.saved[q.id]);
+      if (!pool.length) return showToast('Bạn chưa lưu câu hỏi nào!');
+      startQuiz(pool, 'practice', 'Ôn câu đã lưu');
+    });
+
+    $('btnResetProgress').addEventListener('click', () => {
+      openConfirm('Đặt lại tiến độ?', 'Toàn bộ thống kê câu đúng, câu sai và câu đã lưu sẽ bị xoá trên thiết bị này.', 'Đặt lại', () => {
+        progress = { mastered: {}, wrong: {}, saved: {} };
+        saveProgress();
+        renderHome();
+        showToast('Đã đặt lại tiến độ học.');
+      });
+    });
+
+    $('btnQuizBack').addEventListener('click', () => {
+      if (!quiz.submitted && Object.keys(quiz.answers).length > 0 && quiz.mode === 'exam') {
+        openConfirm('Thoát bài thi?', 'Tiến trình làm bài thi hiện tại sẽ không được lưu nếu bạn thoát.', 'Thoát', () => switchView('home'));
+      } else {
+        switchView('home');
+      }
+    });
+
+    $('btnTogglePalette').addEventListener('click', () => {
+      const panel = $('palettePanel');
+      panel.classList.toggle('hidden');
+    });
+
+    $('btnSubmitQuiz').addEventListener('click', () => {
+      const unanswered = quiz.items.length - Object.keys(quiz.answers).length;
+      if (unanswered > 0) {
+        openConfirm('Nộp bài ngay?', `Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`, 'Nộp bài', submitQuiz);
+      } else {
+        submitQuiz();
+      }
+    });
+
+    $('btnBookmark').addEventListener('click', () => {
+      const id = quiz.items[quiz.idx].q.id;
+      if (progress.saved[id]) delete progress.saved[id];
+      else progress.saved[id] = true;
+      saveProgress();
+      renderQuiz();
+    });
+
+    $('btnPrevQ').addEventListener('click', () => {
+      if (quiz.idx > 0) { quiz.idx--; renderQuiz(); }
+    });
+
+    $('btnNextQ').addEventListener('click', () => {
+      if (quiz.idx < quiz.items.length - 1) { quiz.idx++; renderQuiz(); }
+    });
+
+    $('btnResultHome').addEventListener('click', () => switchView('home'));
+    $('btnResultInspect').addEventListener('click', () => {
+      const el = $('resultDetailList');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    $('btnResultReviewWrong').addEventListener('click', () => {
+      const wrongQs = quiz.items.filter((it, i) => quiz.answers[i] !== undefined && quiz.answers[i] !== it.correctIdx).map(it => it.q);
+      startQuiz(wrongQs, 'practice', 'Làm lại câu sai');
+    });
+
+    $('bankSearch').addEventListener('input', renderBank);
+    $('bankLessonFilter').addEventListener('change', renderBank);
+    $('chkBankShowAnswer').addEventListener('change', renderBank);
+
+    $('modalCancel').addEventListener('click', closeConfirm);
+    $('modalOk').addEventListener('click', () => {
+      const cb = modalCallback;
+      closeConfirm();
+      if (cb) cb();
+    });
+
+    // Keyboard shortcuts inside quiz view
+    document.addEventListener('keydown', e => {
+      if ($('viewQuiz').classList.contains('hidden')) return;
+      if (!$('confirmModal').classList.contains('hidden')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'arrowleft' && quiz.idx > 0) { quiz.idx--; renderQuiz(); }
+      else if (k === 'arrowright' && quiz.idx < quiz.items.length - 1) { quiz.idx++; renderQuiz(); }
+      else if (k === 'a' || k === '1') selectOption(0);
+      else if (k === 'b' || k === '2') selectOption(1);
+      else if (k === 'c' || k === '3') selectOption(2);
+      else if (k === 'd' || k === '4') selectOption(3);
+    });
+
+    // Init
+    initBankFilter();
+    switchView('home');
+  </script>
+</body>
+</html>
